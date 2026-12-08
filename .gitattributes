@@ -1,0 +1,8 @@
+# LF everywhere, including Windows checkouts: Prettier and the commit hook expect it.
+* text=auto eol=lf
+
+*.ico binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
