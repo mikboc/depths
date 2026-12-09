@@ -1,0 +1,1498 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Depths design system</title>
+    <!-- The client's real global stylesheets, in the order angular.json loads them. View over HTTP from the repo root: see .docs/design-system.md. -->
+    <link rel="stylesheet" href="../../node_modules/normalize.css/normalize.css" />
+    <link
+      rel="stylesheet"
+      href="../../node_modules/@fontsource-variable/material-symbols-sharp/index.css"
+    />
+    <link rel="stylesheet" href="../../dom-client/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../dom-client/src/styles.css" />
+    <link rel="stylesheet" href="../../dom-client/src/styles/controls.css" />
+    <style>
+      /* Showcase layout, plus specs for components not built yet (fields, tabs, overlays, HUD).
+   Base styles, buttons and icons come from the client's stylesheets above. */
+      * {
+        min-width: 0;
+      }
+      body {
+        overflow-x: clip;
+      }
+      .band {
+        padding-block: var(--space-55);
+        padding-inline: max(5vw, var(--space-21));
+      }
+      .void {
+        background: var(--color-void);
+      }
+      .wrap {
+        max-width: 1240px;
+        margin-inline: auto;
+      }
+      .eyebrow {
+        font-size: var(--font-size-caps-1);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: var(--tracking-eyebrow);
+        text-transform: uppercase;
+        line-height: var(--leading-ui);
+        color: var(--color-raspberry-300);
+      }
+      .display {
+        font-size: clamp(var(--font-size-5), 6vw, var(--font-size-6));
+        font-weight: var(--font-weight-light);
+        letter-spacing: var(--tracking-display);
+        line-height: var(--leading-tight);
+        color: var(--color-text-strong);
+      }
+      .muted {
+        color: var(--color-text-muted);
+      }
+
+      /* Hero */
+      .hero {
+        display: grid;
+        gap: var(--space-34);
+        align-items: center;
+      }
+      .hero-copy {
+        display: grid;
+        gap: var(--space-21);
+      }
+      .lede {
+        color: var(--color-text-muted);
+        max-width: var(--measure);
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-21);
+        padding-top: var(--space-13);
+        border-top: var(--line-width) solid var(--color-hairline);
+      }
+      .facts dt {
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+        color: var(--color-text-muted);
+      }
+      .facts dd {
+        font-size: var(--font-size-2);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--leading-tight);
+        color: var(--color-text-strong);
+      }
+      .screen {
+        background: var(--color-surface-0);
+        border: var(--line-width) solid var(--color-hairline);
+        display: grid;
+        grid-template-rows: auto 1fr;
+        min-height: 470px;
+      }
+      .shell {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-13);
+        padding: var(--space-8) var(--space-8) var(--space-8) var(--space-21);
+        background: var(--color-surface-1);
+        border-bottom: var(--line-width) solid var(--color-hairline);
+      }
+      .wordmark {
+        font-size: var(--font-size-caps-2);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: var(--tracking-eyebrow);
+        text-transform: uppercase;
+        color: var(--color-text-strong);
+      }
+      .stage {
+        display: grid;
+        place-items: center;
+        padding: var(--space-34) var(--space-21);
+      }
+      .dialog {
+        width: 100%;
+        max-width: 440px;
+        display: grid;
+        gap: var(--space-13);
+        padding: var(--space-34);
+        background: var(--color-surface-3);
+        border: var(--line-width) solid var(--color-hairline);
+        box-shadow: var(--shadow-3);
+      }
+      .dialog h2 {
+        font-size: var(--font-size-3);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--leading-tight);
+        color: var(--color-text-strong);
+      }
+      .dialog p {
+        color: var(--color-text-muted);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: var(--space-8);
+        padding-top: var(--space-8);
+      }
+
+      /* Sections */
+      .sec {
+        border-top: var(--line-width) solid var(--color-hairline);
+      }
+      .sec-head {
+        display: grid;
+        gap: var(--space-8);
+        max-width: var(--measure);
+        margin-bottom: var(--space-34);
+      }
+      .sec-head h2 {
+        font-size: var(--font-size-4);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: var(--tracking-display);
+        line-height: var(--leading-tight);
+        color: var(--color-text-strong);
+      }
+      .sec-head p {
+        color: var(--color-text-muted);
+      }
+      h3 {
+        font-size: var(--font-size-1);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--leading-ui);
+        color: var(--color-text-strong);
+      }
+      .sub {
+        margin: var(--space-34) 0 var(--space-13);
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+
+      /* Colour */
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(9.5em, 1fr));
+        border: var(--line-width) solid var(--color-hairline);
+      }
+      .sw {
+        min-height: 144px;
+        padding: var(--space-13);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: var(--space-2);
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+      }
+      .sw b {
+        font-size: var(--font-size-1);
+        font-weight: var(--font-weight-semibold);
+      }
+      .sw.light {
+        color: var(--color-text-on-accent);
+      }
+      .sw.dark {
+        color: var(--color-text-strong);
+      }
+      .inks {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(13em, 1fr));
+        gap: 0;
+        background: var(--color-surface-1);
+        border: var(--line-width) solid var(--color-hairline);
+      }
+      .ink {
+        padding: var(--space-13) var(--space-21);
+        display: grid;
+        gap: var(--space-2);
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+        color: var(--color-text-muted);
+      }
+      .ink b {
+        font-size: var(--font-size-3);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--leading-tight);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+      }
+      th,
+      td {
+        text-align: left;
+        padding: var(--space-8) var(--space-13);
+        border-bottom: var(--line-width) solid var(--color-hairline);
+        vertical-align: middle;
+      }
+      th {
+        color: var(--color-text-muted);
+        font-weight: var(--font-weight-medium);
+      }
+      td.n,
+      th.n {
+        text-align: right;
+        white-space: nowrap;
+      }
+      .chip {
+        display: inline-grid;
+        place-items: center;
+        width: var(--control-height);
+        height: var(--icon-md);
+        font-weight: var(--font-weight-semibold);
+        margin-right: var(--space-8);
+        vertical-align: middle;
+      }
+      .pass {
+        color: var(--color-success);
+      }
+      .fail {
+        color: var(--color-danger);
+      }
+
+      /* Elevation */
+      .elev {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(11em, 1fr));
+        gap: var(--space-21);
+      }
+      .tile {
+        min-height: 144px;
+        padding: var(--space-21);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: var(--space-13);
+      }
+      .tile b {
+        font-size: var(--font-size-2);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--leading-tight);
+        color: var(--color-text-strong);
+      }
+      .tile span {
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+        color: var(--color-text-muted);
+      }
+      .e-void {
+        background: var(--color-void);
+      }
+      .e0 {
+        background: var(--color-surface-0);
+        outline: var(--line-width) dashed var(--color-hairline);
+      }
+      .e1 {
+        background: var(--color-surface-1);
+        border: var(--line-width) solid var(--color-hairline);
+      }
+      .e2 {
+        background: var(--color-surface-2);
+        border: var(--line-width) solid var(--color-hairline);
+        box-shadow: var(--shadow-2);
+      }
+      .e3 {
+        background: var(--color-surface-3);
+        border: var(--line-width) solid var(--color-hairline);
+        box-shadow: var(--shadow-3);
+      }
+
+      /* Type */
+      .typescale {
+        min-width: 640px;
+      }
+      .typescale td:not(.sample) {
+        white-space: nowrap;
+      }
+      td.sample {
+        width: 100%;
+        max-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        line-height: var(--leading-tight);
+        color: var(--color-text-strong);
+      }
+      .roles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr));
+        gap: var(--space-34) var(--space-55);
+      }
+      .role {
+        display: grid;
+        gap: var(--space-8);
+        align-content: start;
+      }
+      .role code {
+        font-family: var(--font-family);
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+        color: var(--color-text-muted);
+      }
+      .r-display {
+        font-size: var(--font-size-6);
+        font-weight: var(--font-weight-light);
+        letter-spacing: var(--tracking-display);
+        line-height: var(--leading-tight);
+        color: var(--color-text-strong);
+      }
+      .r-h1 {
+        font-size: var(--font-size-5);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: var(--tracking-display);
+        line-height: var(--leading-tight);
+        color: var(--color-text-strong);
+      }
+      .r-h3 {
+        font-size: var(--font-size-3);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--leading-tight);
+        color: var(--color-text-strong);
+      }
+      .r-body {
+        max-width: var(--measure);
+      }
+      .r-ui {
+        font-size: var(--font-size-0);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--leading-ui);
+        color: var(--color-text-strong);
+      }
+
+      /* Spacing */
+      .space-row {
+        display: grid;
+        grid-template-columns: 7em 3em minmax(0, 1fr);
+        align-items: center;
+        gap: var(--space-13);
+        padding-block: var(--space-5);
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+      }
+      .space-row span:first-child {
+        color: var(--color-text-strong);
+      }
+      .space-cell {
+        display: flex;
+        align-items: center;
+        gap: var(--space-13);
+        color: var(--color-text-muted);
+      }
+      .bar {
+        flex: none;
+        height: var(--space-13);
+        background: var(--color-raspberry-500);
+      }
+
+      /* Panels: elevation 1, square because they are not interactive */
+      .panels {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 21em), 1fr));
+        gap: var(--space-21);
+      }
+      .panel {
+        display: grid;
+        gap: var(--space-13);
+        align-content: start;
+        padding: var(--space-21);
+        background: var(--color-surface-1);
+        border: var(--line-width) solid var(--color-hairline);
+      }
+      .panel.wide {
+        grid-column: 1/-1;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-13);
+      }
+
+      /* Buttons come from controls.css. These copies of its :hover, :active and :focus-visible rules
+   only freeze each state for the matrix below; keep them in step with controls.css. */
+      .btn.is-focus {
+        outline: var(--focus-width) solid var(--color-focus);
+        outline-offset: var(--focus-offset);
+      }
+      .btn-primary.is-hover {
+        background: var(--color-raspberry-400);
+      }
+      .btn-primary.is-active {
+        background: var(--color-raspberry-600);
+      }
+      .btn-secondary.is-hover {
+        border-color: var(--color-raspberry-500);
+        color: var(--color-raspberry-300);
+      }
+      .btn-secondary.is-active {
+        background: var(--color-raspberry-900);
+        border-color: var(--color-raspberry-500);
+        color: var(--color-raspberry-300);
+      }
+      .btn-ghost.is-hover {
+        background: var(--color-overlay-hover);
+        color: var(--color-text-strong);
+      }
+      .btn-ghost.is-active {
+        background: var(--color-overlay-press);
+        color: var(--color-text-strong);
+      }
+      .btn-danger.is-hover {
+        background: var(--color-danger);
+        color: var(--color-text-on-accent);
+      }
+      .btn-danger.is-active {
+        background: color-mix(in oklab, var(--color-danger) 82%, var(--color-void));
+        color: var(--color-text-on-accent);
+      }
+      .matrix {
+        display: grid;
+        grid-template-columns: 6.5em repeat(5, max-content);
+        gap: var(--space-13) var(--space-21);
+        align-items: center;
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+        color: var(--color-text-muted);
+        width: max-content;
+      }
+
+      /* Inputs */
+      .field {
+        display: grid;
+        gap: var(--space-5);
+      }
+      .field label {
+        font-size: var(--font-size-0);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--leading-ui);
+        color: var(--color-text-muted);
+      }
+      .input {
+        width: 100%;
+        height: var(--control-height);
+        padding: 0 var(--space-8);
+        background: var(--color-void);
+        color: var(--color-text-strong);
+        border: var(--line-width) solid var(--color-line-control);
+        border-radius: var(--radius-control);
+        font-family: var(--font-family);
+        font-size: var(--font-size-1);
+        transition: border-color var(--duration-instant) var(--ease-standard);
+      }
+      .input::placeholder {
+        color: var(--color-text-faint);
+      }
+      .input:hover {
+        border-color: var(--color-text-muted);
+      }
+      .input:focus-visible {
+        outline: var(--focus-width) solid var(--color-focus);
+        outline-offset: var(--focus-offset);
+      }
+      .input[aria-invalid='true'] {
+        border-color: var(--color-danger);
+      }
+      .hint {
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+        color: var(--color-text-muted);
+      }
+      .hint.error {
+        color: var(--color-danger);
+      }
+      .check {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-8);
+        font-size: var(--font-size-1);
+        line-height: var(--leading-ui);
+        color: var(--color-text);
+        cursor: pointer;
+      }
+      .check input {
+        appearance: none;
+        flex: none;
+        display: grid;
+        place-content: center;
+        width: var(--control-box);
+        height: var(--control-box);
+        margin: 0;
+        background: var(--color-void);
+        border: var(--line-width) solid var(--color-line-control);
+        border-radius: var(--radius-control);
+        cursor: pointer;
+        transition: background-color var(--duration-instant) var(--ease-standard);
+      }
+      .check input:checked {
+        background: var(--color-raspberry-500);
+        border-color: var(--color-raspberry-500);
+      }
+      .check input:checked::after {
+        content: '';
+        width: var(--space-5);
+        height: var(--space-8);
+        border: solid var(--color-text-on-accent);
+        border-width: 0 var(--focus-width) var(--focus-width) 0;
+        transform: translateY(-1px) rotate(45deg);
+      }
+      .tabs {
+        display: flex;
+        gap: var(--space-2);
+        border-bottom: var(--line-width) solid var(--color-hairline);
+      }
+      .tab {
+        position: relative;
+        appearance: none;
+        height: var(--control-height);
+        padding: 0 var(--space-13);
+        background: transparent;
+        border: 0;
+        border-radius: var(--radius-control) var(--radius-control) 0 0;
+        color: var(--color-text-muted);
+        font-family: var(--font-family);
+        font-size: var(--font-size-0);
+        font-weight: var(--font-weight-semibold);
+        cursor: pointer;
+      }
+      .tab:hover {
+        background: var(--color-overlay-hover);
+        color: var(--color-text-strong);
+      }
+      .tab[aria-selected='true'] {
+        color: var(--color-text-strong);
+      }
+      .tab[aria-selected='true']::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(-1 * var(--line-width));
+        height: var(--focus-width);
+        background: var(--color-raspberry-500);
+      }
+
+      /* Overlays */
+      .overlays {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--space-21);
+      }
+      .menu {
+        display: grid;
+        width: 233px;
+        padding: var(--space-5);
+        background: var(--color-surface-2);
+        border: var(--line-width) solid var(--color-hairline);
+        box-shadow: var(--shadow-2);
+      }
+      .menu button {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-21);
+        padding: var(--space-8) var(--space-13);
+        background: transparent;
+        border: 0;
+        border-radius: var(--radius-control);
+        color: var(--color-text);
+        font-family: var(--font-family);
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+        text-align: left;
+        cursor: pointer;
+      }
+      .menu button:hover,
+      .menu button.is-hover {
+        background: var(--color-overlay-hover);
+        color: var(--color-text-strong);
+      }
+      .menu kbd {
+        font: inherit;
+        color: var(--color-text-muted);
+      }
+      .menu hr {
+        margin: var(--space-5) 0;
+        border: 0;
+        border-top: var(--line-width) solid var(--color-hairline);
+      }
+      .menu .warn {
+        color: var(--color-danger);
+      }
+      .tooltip {
+        width: max-content;
+        max-width: 233px;
+        padding: var(--space-5) var(--space-8);
+        background: var(--color-surface-2);
+        border: var(--line-width) solid var(--color-hairline);
+        box-shadow: var(--shadow-2);
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+        color: var(--color-text-strong);
+      }
+      .toast {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: var(--space-13);
+        align-items: start;
+        max-width: 377px;
+        padding: var(--space-13) var(--space-13) var(--space-13) var(--space-21);
+        background: var(--color-surface-3);
+        border: var(--line-width) solid var(--color-hairline);
+        box-shadow: var(--shadow-3);
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+      }
+      .toast b {
+        display: block;
+        color: var(--color-text-strong);
+      }
+      .notices {
+        display: grid;
+        gap: var(--space-8);
+      }
+      .notice {
+        display: flex;
+        gap: var(--space-8);
+        align-items: center;
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+        color: var(--color-text);
+      }
+
+      /* HUD */
+      .meter {
+        display: grid;
+        gap: var(--space-5);
+      }
+      .meter-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+        color: var(--color-text-muted);
+      }
+      .meter-head b {
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-text-strong);
+      }
+      .track {
+        height: var(--space-8);
+        background: var(--color-void);
+      }
+      .fill {
+        height: 100%;
+        background: var(--color-raspberry-500);
+      }
+      .fill.calm {
+        background: var(--color-text-muted);
+      }
+      .digits {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: var(--space-5) var(--space-21);
+        font-size: var(--font-size-3);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--leading-tight);
+        color: var(--color-text-strong);
+      }
+      .digits small {
+        align-self: center;
+        font-size: var(--font-size-0);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--leading-ui);
+        color: var(--color-text-muted);
+      }
+      .cells span {
+        display: inline-block;
+        width: 0.6em;
+        text-align: center;
+      }
+
+      /* Tables of tokens, rules, footer */
+      .duo {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 26em), 1fr));
+        gap: var(--space-34);
+      }
+      .rules {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr));
+        gap: var(--space-34) var(--space-55);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .rules li {
+        display: grid;
+        gap: var(--space-5);
+        align-content: start;
+      }
+      .rules b {
+        color: var(--color-text-strong);
+      }
+      .rules span {
+        color: var(--color-text-muted);
+      }
+      footer {
+        font-size: var(--font-size-0);
+        line-height: var(--leading-ui);
+        color: var(--color-text-muted);
+      }
+
+      @media (min-width: 987px) {
+        .hero {
+          grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        }
+      }
+      @media (max-width: 610px) {
+        .band {
+          padding-block: var(--space-34);
+        }
+        .dialog {
+          padding: var(--space-21);
+        }
+        .screen {
+          min-height: 0;
+        }
+        .stage {
+          padding: var(--space-21) var(--space-13);
+        }
+        .facts dd {
+          font-size: var(--font-size-1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="band void">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Design system, dark only</p>
+          <h1 class="display">Depths design system</h1>
+          <p class="lede">
+            Flat and square. Grey surfaces carry the page, true black holds the stage and every
+            well, and raspberry marks the one thing on screen that wants your hand. One typeface,
+            set on golden-ratio steps.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>Page</dt>
+              <dd>Grey #353232</dd>
+            </div>
+            <div>
+              <dt>Accent</dt>
+              <dd>Raspberry #ED3179</dd>
+            </div>
+            <div>
+              <dt>Type</dt>
+              <dd>Urbanist, 10pt base</dd>
+            </div>
+            <div>
+              <dt>Space</dt>
+              <dd>2 to 144px, Fibonacci</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="screen" aria-label="Sample: the age gate inside the site shell">
+          <div class="shell">
+            <span class="wordmark">Depths</span>
+            <button class="btn btn-ghost" type="button">Settings</button>
+          </div>
+          <div class="stage">
+            <div
+              class="dialog"
+              role="dialog"
+              aria-labelledby="gate-title"
+              aria-describedby="gate-text"
+            >
+              <p class="eyebrow">Adults only</p>
+              <h2 id="gate-title">Before you descend</h2>
+              <p id="gate-text">
+                This game contains graphic body horror and themes meant for adults. Confirm your age
+                to continue.
+              </p>
+              <label class="check"
+                ><input id="gate-age" type="checkbox" checked /> I am 18 or older</label
+              >
+              <div class="actions">
+                <button class="btn btn-ghost" type="button">Leave</button>
+                <button class="btn btn-primary" id="gate-enter" type="button">Enter</button>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </header>
+
+    <section class="band sec" aria-labelledby="colour">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Colour</p>
+          <h2 id="colour">Grey carries the page, black holds, raspberry signals</h2>
+          <p>
+            Four surfaces climb from #353232 in even OKLCH steps, each tinted a breath toward
+            raspberry so grey and accent read as one family. Black and raspberry are accents, so
+            most of any screen stays grey.
+          </p>
+        </div>
+        <h3 class="sub">Neutrals, sunken to raised</h3>
+        <div class="swatches" id="sw-neutral"></div>
+        <h3 class="sub">Raspberry</h3>
+        <div class="swatches" id="sw-raspberry"></div>
+        <h3 class="sub">Text, on surface-1</h3>
+        <div class="inks" id="inks"></div>
+        <h3 class="sub">Status, always with an icon and words</h3>
+        <div class="swatches" id="sw-status"></div>
+        <h3 class="sub">Contrast, worked out live from tokens.css</h3>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Pair</th>
+                <th>Where it is used</th>
+                <th class="n">Ratio</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="contrast"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band sec" aria-labelledby="elevation">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Elevation</p>
+          <h2 id="elevation">Four surfaces, and shadows only once something floats</h2>
+          <p>
+            Level 1 is a brighter fill and a hairline. Levels 2 and 3 add a shadow because they sit
+            above the page: menus and tooltips, then dialogs and toasts. Black sits below level 0,
+            as the stage and the wells.
+          </p>
+        </div>
+        <div class="elev">
+          <div class="tile e-void">
+            <b>Void</b><span>#000000. The game stage, input wells, secondary buttons.</span>
+          </div>
+          <div class="tile e0"><b>0, page</b><span>surface-0. This background.</span></div>
+          <div class="tile e1">
+            <b>1, panel</b><span>surface-1 and a hairline. No shadow.</span>
+          </div>
+          <div class="tile e2"><b>2, menu</b><span>surface-2, hairline, shadow-2.</span></div>
+          <div class="tile e3"><b>3, dialog</b><span>surface-3, hairline, shadow-3.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band sec" aria-labelledby="type">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Type</p>
+          <h2 id="type">One family, stepped by the square root of φ from 10pt</h2>
+          <p>
+            Pure φ steps jump from 13px straight to 22px, which leaves no room for reading text or
+            subheads. Half steps keep the golden ratio on every second size and fill the gap. Sizes
+            are in rem, so the reader's own font-size setting still scales them.
+          </p>
+        </div>
+        <div class="scroll">
+          <table class="typescale">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th class="n">px</th>
+                <th class="n">pt</th>
+                <th>Use</th>
+                <th>Sample</th>
+              </tr>
+            </thead>
+            <tbody id="typescale"></tbody>
+          </table>
+        </div>
+        <h3 class="sub">Roles</h3>
+        <div class="roles">
+          <div class="role">
+            <p class="r-display">Descend</p>
+            <code>Display: step 6, light 300, tracking −0.02em</code>
+          </div>
+          <div class="role">
+            <p class="r-h1">The lower galleries</p>
+            <code>Heading 1: step 5, semibold 600</code>
+          </div>
+          <div class="role">
+            <p class="r-h3">Field notes, third shift</p>
+            <code>Heading 3: step 3, semibold 600</code>
+          </div>
+          <div class="role">
+            <p class="eyebrow">Chapter two</p>
+            <p class="r-ui">Inventory, 12 of 21 slots</p>
+            <code
+              >Eyebrow: uppercase at step 1 × 5/7, semibold, tracking 0.14em, raspberry-300. UI:
+              step 0, medium 500</code
+            >
+          </div>
+          <div class="role">
+            <p class="r-body">
+              The stair turns twice before the lamps give out. Past that point the walls are warm to
+              the touch, and the air tastes faintly of copper and wet stone.
+            </p>
+            <code>Body: step 1, regular 400, line height 1.618, 66 characters at most</code>
+          </div>
+          <div class="role">
+            <div class="row">
+              <button class="btn btn-primary" type="button">Descend</button
+              ><button class="btn btn-primary btn-lg" type="button">Descend</button>
+            </div>
+            <code
+              >Button labels: uppercase at step 1 or 2 × 5/7, semibold, tracking 0.08em. Urbanist
+              has no true small caps, so the system sets capitals at the x-height instead of letting
+              the browser fake them.</code
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band sec" aria-labelledby="spacing">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Space</p>
+          <h2 id="spacing">Golden ratio from 2px, rounded to whole pixels</h2>
+          <p>
+            Rounding 2 × φⁿ to whole pixels gives the Fibonacci numbers, so every gap stays crisp.
+            The same numbers set control heights, icon sizes, shadow blurs, motion durations and
+            layers.
+          </p>
+        </div>
+        <div id="space"></div>
+      </div>
+    </section>
+
+    <section class="band sec" aria-labelledby="controls">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Controls</p>
+          <h2 id="controls">Rounded means you can touch it</h2>
+          <p>
+            Anything you can click, type into or toggle gets 4px corners. Everything else stays
+            square, including the panels, menus and dialogs that hold the controls. All controls are
+            34px tall, or 55px for a large button.
+          </p>
+        </div>
+        <div class="panels">
+          <div class="panel wide">
+            <h3>Buttons by state</h3>
+            <div class="scroll">
+              <div class="matrix">
+                <span></span><span>Rest</span><span>Hover</span><span>Pressed</span
+                ><span>Focus</span><span>Disabled</span> <span>Primary</span
+                ><button class="btn btn-primary" type="button">Descend</button
+                ><button class="btn btn-primary is-hover" type="button">Descend</button
+                ><button class="btn btn-primary is-active" type="button">Descend</button
+                ><button class="btn btn-primary is-focus" type="button">Descend</button
+                ><button class="btn btn-primary" type="button" disabled>Descend</button>
+                <span>Secondary</span
+                ><button class="btn btn-secondary" type="button">Inventory</button
+                ><button class="btn btn-secondary is-hover" type="button">Inventory</button
+                ><button class="btn btn-secondary is-active" type="button">Inventory</button
+                ><button class="btn btn-secondary is-focus" type="button">Inventory</button
+                ><button class="btn btn-secondary" type="button" disabled>Inventory</button>
+                <span>Ghost</span><button class="btn btn-ghost" type="button">Cancel</button
+                ><button class="btn btn-ghost is-hover" type="button">Cancel</button
+                ><button class="btn btn-ghost is-active" type="button">Cancel</button
+                ><button class="btn btn-ghost is-focus" type="button">Cancel</button
+                ><button class="btn btn-ghost" type="button" disabled>Cancel</button>
+                <span>Danger</span><button class="btn btn-danger" type="button">Abandon run</button
+                ><button class="btn btn-danger is-hover" type="button">Abandon run</button
+                ><button class="btn btn-danger is-active" type="button">Abandon run</button
+                ><button class="btn btn-danger is-focus" type="button">Abandon run</button
+                ><button class="btn btn-danger" type="button" disabled>Abandon run</button>
+              </div>
+            </div>
+            <p class="hint">
+              Primary carries black text on raspberry. Secondary is a black area that warms to
+              raspberry on hover. Use one primary per view.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>Fields</h3>
+            <div class="field">
+              <label for="f-name">Name your delver</label
+              ><input class="input" id="f-name" placeholder="Up to 21 characters" />
+            </div>
+            <div class="field">
+              <label for="f-seed">Run seed</label
+              ><input
+                class="input"
+                id="f-seed"
+                value="0xDEPTH"
+                aria-invalid="true"
+                aria-describedby="f-seed-hint"
+              /><span class="hint error" id="f-seed-hint"
+                >A seed is 1 to 16 hexadecimal digits.</span
+              >
+            </div>
+            <label class="check"><input id="f-subs" type="checkbox" /> Show subtitles</label>
+            <label class="check"
+              ><input id="f-shake" type="checkbox" checked /> Reduce screen shake</label
+            >
+          </div>
+          <div class="panel">
+            <h3>Tabs and icon buttons</h3>
+            <div class="tabs" role="tablist">
+              <button class="tab" role="tab" aria-selected="true" type="button">Journal</button>
+              <button class="tab" role="tab" aria-selected="false" type="button">Map</button>
+              <button class="tab" role="tab" aria-selected="false" type="button">Body</button>
+            </div>
+            <div class="row">
+              <button class="btn btn-ghost btn-icon" type="button" aria-label="Close">
+                <span class="icon" aria-hidden="true">close</span>
+              </button>
+              <button class="btn btn-secondary btn-icon" type="button" aria-label="Menu">
+                <span class="icon" aria-hidden="true">menu</span>
+              </button>
+              <button class="btn btn-primary btn-icon" type="button" aria-label="Continue">
+                <span class="icon" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button class="btn btn-secondary" type="button">
+                <span class="icon" aria-hidden="true">backpack</span>Inventory
+              </button>
+            </div>
+            <div class="row">
+              <span class="icon icon-sm" aria-hidden="true">skull</span>
+              <span class="icon" aria-hidden="true">skull</span>
+              <span class="icon icon-lg" aria-hidden="true">skull</span>
+            </div>
+            <p class="hint">
+              Icons: Material Symbols Sharp at weight 300, through &lt;app-icon&gt;. 13, 21 or 34px.
+              Their square corners match the square shapes.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>Overlays, elevation 2 and 3</h3>
+            <div class="overlays">
+              <div class="menu" role="menu">
+                <button role="menuitem" type="button">Resume<kbd>Esc</kbd></button>
+                <button role="menuitem" class="is-hover" type="button">Settings<kbd>S</kbd></button>
+                <button role="menuitem" type="button">Journal<kbd>J</kbd></button>
+                <hr />
+                <button role="menuitem" class="warn" type="button">Abandon run</button>
+              </div>
+              <div class="tooltip" role="tooltip">Seeds make a run repeatable.</div>
+            </div>
+            <div class="toast" role="status">
+              <span class="icon pass" aria-hidden="true">check</span>
+              <div>
+                <b>Progress saved</b><span class="muted">Floor 3, the drowned archive.</span>
+              </div>
+              <button class="btn btn-ghost" type="button">Undo</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Status in place</h3>
+            <div class="notices">
+              <p class="notice">
+                <span class="icon pass" aria-hidden="true">check</span>Settings saved.
+              </p>
+              <p class="notice">
+                <span class="icon" style="color: var(--color-warning)" aria-hidden="true"
+                  >warning</span
+                >Your browser blocks WebGL 2. The game will run slowly.
+              </p>
+              <p class="notice">
+                <span class="icon fail" aria-hidden="true">error</span>Could not reach the server.
+                Retrying in 8 seconds.
+              </p>
+              <p class="notice">
+                <span class="icon" style="color: var(--color-info)" aria-hidden="true">info</span>A
+                new version is ready after this run.
+              </p>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>HUD</h3>
+            <div class="meter">
+              <div class="meter-head"><span>Vitality</span><b>72 / 100</b></div>
+              <div class="track"><div class="fill" style="width: 72%"></div></div>
+            </div>
+            <div class="meter">
+              <div class="meter-head"><span>Resolve</span><b>34 / 55</b></div>
+              <div class="track"><div class="fill calm" style="width: 62%"></div></div>
+            </div>
+            <div class="digits" aria-live="off">
+              <small>Default digits</small><span><span id="d-prop"></span> / 999</span>
+              <small>Digit cells</small><span><span class="cells" id="d-cells"></span> / 999</span>
+            </div>
+            <p class="hint">
+              Urbanist's digits have different widths (a 1 is less than half as wide as a 0) and the
+              font has no tabular figures. Counters that change set each digit in a fixed 0.6em
+              cell.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band sec" aria-labelledby="motion">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Motion and layers</p>
+          <h2 id="motion">Fibonacci milliseconds, and everything off when motion is reduced</h2>
+          <p>
+            Colour changes are quick, things that appear take longer, and scene changes take
+            longest. When the reader asks for reduced motion, every duration drops to zero.
+          </p>
+        </div>
+        <div class="duo">
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th class="n">Value</th>
+                  <th>Use</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>--duration-instant</td>
+                  <td class="n">89ms</td>
+                  <td>Hover and press colour</td>
+                </tr>
+                <tr>
+                  <td>--duration-fast</td>
+                  <td class="n">144ms</td>
+                  <td>Tooltips, checks</td>
+                </tr>
+                <tr>
+                  <td>--duration-base</td>
+                  <td class="n">233ms</td>
+                  <td>Menus, panels</td>
+                </tr>
+                <tr>
+                  <td>--duration-slow</td>
+                  <td class="n">377ms</td>
+                  <td>Dialogs</td>
+                </tr>
+                <tr>
+                  <td>--duration-scene</td>
+                  <td class="n">610ms</td>
+                  <td>Route and scene changes</td>
+                </tr>
+                <tr>
+                  <td>--ease-standard</td>
+                  <td class="n">0.2, 0, 0, 1</td>
+                  <td>Most changes</td>
+                </tr>
+                <tr>
+                  <td>--ease-enter / --ease-exit</td>
+                  <td class="n">0, 0, 0, 1 / 0.4, 0, 1, 1</td>
+                  <td>Arriving, leaving</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th class="n">z-index</th>
+                  <th>Holds</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Stage</td>
+                  <td class="n">0</td>
+                  <td>The game canvas</td>
+                </tr>
+                <tr>
+                  <td>--layer-hud</td>
+                  <td class="n">13</td>
+                  <td>Meters, prompts</td>
+                </tr>
+                <tr>
+                  <td>--layer-sticky</td>
+                  <td class="n">21</td>
+                  <td>Site header</td>
+                </tr>
+                <tr>
+                  <td>--layer-overlay</td>
+                  <td class="n">34</td>
+                  <td>Menus, tooltips</td>
+                </tr>
+                <tr>
+                  <td>--layer-dialog</td>
+                  <td class="n">55</td>
+                  <td>Dialogs</td>
+                </tr>
+                <tr>
+                  <td>--layer-toast</td>
+                  <td class="n">89</td>
+                  <td>Toasts</td>
+                </tr>
+                <tr>
+                  <td>Breakpoints</td>
+                  <td class="n">610, 987, 1597px</td>
+                  <td>Literals; media queries can't read tokens</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band sec" aria-labelledby="rules">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">House rules</p>
+          <h2 id="rules">What the pre-commit hook and reviewers hold the line on</h2>
+        </div>
+        <ul class="rules">
+          <li>
+            <b>Every custom property lives in tokens.css.</b
+            ><span
+              >The pre-commit hook fails on a var() that tokens.css doesn't define, and on any
+              definition outside it. That catches invented tokens and keeps one source of
+              truth.</span
+            >
+          </li>
+          <li>
+            <b>Rounded means interactive.</b
+            ><span
+              >4px on what you click, type into or toggle. Panels, menus, dialogs, meters and
+              swatches stay square.</span
+            >
+          </li>
+          <li>
+            <b>Black is an area, never a line.</b
+            ><span
+              >On grey it reaches only 1.65:1, so black hairlines and icons disappear. Use it for
+              the stage, wells and secondary buttons.</span
+            >
+          </li>
+          <li>
+            <b>Raspberry fills take black text.</b
+            ><span
+              >Black on raspberry-500 is 5.3:1, and white would fail. Raspberry as text on grey is
+              always raspberry-300.</span
+            >
+          </li>
+          <li>
+            <b>One primary per view.</b
+            ><span
+              >Raspberry fill marks the single action that moves the player forward. Everything else
+              is secondary, ghost or danger.</span
+            >
+          </li>
+          <li>
+            <b>Shadows start at elevation 2.</b
+            ><span
+              >A panel is a brighter fill and a hairline. Only things that float above the page cast
+              a shadow.</span
+            >
+          </li>
+          <li>
+            <b>Small caps are capitals at the x-height.</b
+            ><span
+              >Write labels in sentence case and let CSS uppercase them, so screen readers read
+              words, not letters.</span
+            >
+          </li>
+          <li>
+            <b>Status never relies on colour.</b
+            ><span
+              >Every danger, warning, success or info message has an icon and words that stand on
+              their own.</span
+            >
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="band void">
+      <div class="wrap">
+        <p>
+          Sample copy throughout. Every value on this page comes from
+          dom-client/src/styles/tokens.css, and the base styles and buttons are the client's own
+          stylesheets. Urbanist is licensed under the SIL Open Font License 1.1.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      {
+        const cs = getComputedStyle(document.documentElement);
+        const tok = (n) => cs.getPropertyValue('--' + n).trim();
+        const lin = (c) => {
+          c /= 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        };
+        const lum = (hex) => {
+          const h = hex.replace('#', '');
+          return (
+            0.2126 * lin(parseInt(h.slice(0, 2), 16)) +
+            0.7152 * lin(parseInt(h.slice(2, 4), 16)) +
+            0.0722 * lin(parseInt(h.slice(4, 6), 16))
+          );
+        };
+        const ratio = (a, b) => {
+          const x = lum(a),
+            y = lum(b);
+          return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+        };
+
+        const swatches = (id, list) => {
+          document.getElementById(id).innerHTML = list
+            .map(([name, role]) => {
+              const hex = tok('color-' + name);
+              const ink = lum(hex) > 0.18 ? 'light' : 'dark';
+              return `<div class="sw ${ink}" style="background:${hex}"><b>${name}</b><span>${hex.toUpperCase()}</span><span>${role}</span></div>`;
+            })
+            .join('');
+        };
+        swatches('sw-neutral', [
+          ['void', 'Stage, wells, secondary buttons'],
+          ['surface-0', 'Page'],
+          ['surface-1', 'Panels'],
+          ['surface-2', 'Menus, tooltips'],
+          ['surface-3', 'Dialogs, toasts'],
+        ]);
+        swatches('sw-raspberry', [
+          ['raspberry-100', 'Text on dark raspberry'],
+          ['raspberry-300', 'Links, eyebrows, focus'],
+          ['raspberry-400', 'Fill on hover'],
+          ['raspberry-500', 'Fill'],
+          ['raspberry-600', 'Fill when pressed'],
+          ['raspberry-800', 'Selected rows'],
+          ['raspberry-900', 'Pressed black'],
+        ]);
+        swatches('sw-status', [
+          ['danger', 'Errors, destructive actions'],
+          ['warning', 'Needs attention'],
+          ['success', 'Done, saved'],
+          ['info', 'Neutral news'],
+        ]);
+
+        document.getElementById('inks').innerHTML = [
+          ['text-strong', 'Headings, labels on black'],
+          ['text', 'Body'],
+          ['text-muted', 'Secondary text'],
+          ['text-faint', 'Disabled and placeholders only'],
+        ]
+          .map(
+            ([name, role]) =>
+              `<div class="ink"><b style="color:${tok('color-' + name)}">Aa</b><span>${name}, ${tok('color-' + name).toUpperCase()}</span><span>${role}</span></div>`,
+          )
+          .join('');
+
+        const pairs = [
+          ['text-strong', 'surface-3', 'Headings on a dialog', 4.5],
+          ['text', 'surface-3', 'Body text on a dialog', 4.5],
+          ['text-muted', 'surface-3', 'Secondary text on a dialog', 4.5],
+          ['raspberry-300', 'surface-3', 'Links and eyebrows on the lightest surface', 4.5],
+          ['raspberry-300', 'void', 'Raspberry text on black', 4.5],
+          ['text-on-accent', 'raspberry-500', 'Primary button label', 4.5],
+          ['text-on-accent', 'raspberry-600', 'Primary button label, pressed', 4.5],
+          ['text-strong', 'void', 'Secondary button label', 4.5],
+          ['danger', 'surface-3', 'Error text on a dialog', 4.5],
+          ['warning', 'surface-3', 'Warning text on a dialog', 4.5],
+          ['success', 'surface-3', 'Success text on a dialog', 4.5],
+          ['info', 'surface-3', 'Info text on a dialog', 4.5],
+          ['line-control', 'surface-3', 'Input edge on a dialog', 3],
+          ['focus', 'surface-3', 'Focus ring on a dialog', 3],
+          ['raspberry-500', 'surface-0', 'Raspberry fill against the page', 3],
+          ['void', 'surface-0', 'Black against the page', 0],
+          ['text-faint', 'surface-0', 'Disabled text', 0],
+        ];
+        document.getElementById('contrast').innerHTML = pairs
+          .map(([fg, bg, use, min]) => {
+            const r = ratio(tok('color-' + fg), tok('color-' + bg));
+            const verdict =
+              min === 0
+                ? `<span class="muted">${fg === 'void' ? 'Areas only, never lines' : 'Exempt: disabled'}</span>`
+                : r >= min
+                  ? `<span class="pass">Pass, ${min === 3 ? 'AA for controls' : 'AA for text'}</span>`
+                  : `<span class="fail">Fails ${min}:1</span>`;
+            return `<tr><td><span class="chip" style="background:${tok('color-' + bg)};color:${tok('color-' + fg)}">Aa</span>${fg} on ${bg}</td><td>${use}</td><td class="n">${r.toFixed(2)}:1</td><td>${verdict}</td></tr>`;
+          })
+          .join('');
+
+        const steps = [
+          ['n1', 'Fine print'],
+          ['0', 'UI, labels, HUD'],
+          ['1', 'Reading text, inputs'],
+          ['2', 'Heading 4'],
+          ['3', 'Heading 3'],
+          ['4', 'Heading 2'],
+          ['5', 'Heading 1'],
+          ['6', 'Display'],
+          ['7', 'Display, large'],
+          ['8', 'Title screen'],
+        ];
+        document.getElementById('typescale').innerHTML = steps
+          .map(([k, use]) => {
+            const px = parseFloat(tok('font-size-' + k)) * 16;
+            return `<tr><td>--font-size-${k}</td><td class="n">${px.toFixed(1)}</td><td class="n">${(px * 0.75).toFixed(1)}</td><td>${use}</td><td class="sample"><span style="font-size:${tok('font-size-' + k)}">The depths remember every name</span></td></tr>`;
+          })
+          .join('');
+
+        const space = [
+          [2, 'Hairline gaps'],
+          [3, 'Icon to number in the HUD'],
+          [5, 'Label to field, menu padding'],
+          [8, 'Gaps inside controls'],
+          [13, 'Control padding, list rows'],
+          [21, 'Panel padding, between fields'],
+          [34, 'Between groups, control height'],
+          [55, 'Between sections, large buttons'],
+          [89, 'Section padding on wide screens'],
+          [144, 'Title screens'],
+        ];
+        document.getElementById('space').innerHTML = space
+          .map(
+            ([n, use]) =>
+              `<div class="space-row"><span>--space-${n}</span><span>${n}px</span><span class="space-cell"><span class="bar" style="width:${n}px"></span>${use}</span></div>`,
+          )
+          .join('');
+
+        const age = document.getElementById('gate-age');
+        const enter = document.getElementById('gate-enter');
+        age.addEventListener('change', () => {
+          enter.disabled = !age.checked;
+        });
+
+        document.querySelectorAll('.tabs').forEach((list) => {
+          list.addEventListener('click', (e) => {
+            const tab = e.target.closest('.tab');
+            if (!tab) return;
+            list
+              .querySelectorAll('.tab')
+              .forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          });
+        });
+
+        const prop = document.getElementById('d-prop');
+        const cells = document.getElementById('d-cells');
+        const values = [111, 808, 171, 404, 919, 717];
+        let i = 0;
+        const tick = () => {
+          const n = String(values[i++ % values.length]);
+          prop.textContent = n;
+          cells.innerHTML = [...n].map((d) => `<span>${d}</span>`).join('');
+        };
+        tick();
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(tick, 1200);
+      }
+    </script>
+  </body>
+</html>

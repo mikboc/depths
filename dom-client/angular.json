@@ -22,9 +22,20 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "OFL.txt",
+                "input": "src/fonts/urbanist",
+                "output": "fonts/urbanist"
               }
             ],
-            "styles": ["../node_modules/normalize.css/normalize.css", "src/styles.css"]
+            "styles": [
+              "../node_modules/normalize.css/normalize.css",
+              "../node_modules/@fontsource-variable/material-symbols-sharp/index.css",
+              "src/styles/tokens.css",
+              "src/styles.css",
+              "src/styles/controls.css"
+            ]
           },
           "configurations": {
             "production": {

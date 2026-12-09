@@ -56,3 +56,45 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Design services around a single responsibility
 - Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
 - Use the `inject()` function instead of constructor injection
+
+## Design system
+
+Dark only: flat, square, grey surfaces, true black and raspberry accents, one typeface. The reasoning, the contrast figures and the component specs are in `.docs/design-system.md`; `.docs/design-system/index.html` shows it all rendered from the real stylesheets. Follow these rules in every template and stylesheet.
+
+**Tokens**
+
+- Every CSS custom property is defined in `src/styles/tokens.css` and nowhere else: not in component styles, inline styles, `[style.--x]` bindings or `setProperty`. Need a new value? Add a token there.
+- Use only tokens that exist. `npm run check:tokens` (also in the pre-commit hook) fails on a `var()` that `tokens.css` doesn't define and on definitions anywhere else.
+- Name tokens in full. Never build a name at runtime (`` `var(--color-${x})` ``): the check can't verify it. Map values to full names instead.
+- Spacing, sizes, radii, durations and layers come from the tokens, not literals. Breakpoints are the exception: media queries can't read tokens, so use the literals 610, 987 and 1597 px.
+
+**Colour**
+
+- Grey carries the page. Surfaces climb from `--color-surface-0` (page) to `--color-surface-3` (dialogs).
+- Black (`--color-void`) is an area, never a line: the game stage, input wells, secondary buttons and bands. On grey it reaches only 1.65:1, so a black hairline or icon disappears.
+- Raspberry fills (`--color-raspberry-500`) take black text (`--color-text-on-accent`). White text on them fails contrast.
+- Raspberry as text (links, eyebrows, focus) is always `--color-raspberry-300`. The darker raspberries fail as text on grey.
+- One raspberry fill per view: the single action that moves the player forward. Everything else is secondary, ghost or danger.
+- `--color-text-faint` is for disabled text and placeholders only, never content.
+- A status (danger, warning, success, info) never relies on colour alone: give it an icon and words.
+
+**Elevation and shape**
+
+- Elevation 1 (panels) is a brighter fill and `--color-hairline`, no shadow. Elevations 2 (menus, tooltips) and 3 (dialogs, toasts) add `--shadow-2` and `--shadow-3`.
+- Rounded means interactive: `--radius-control` (4 px) on what the player clicks, types into or toggles. Everything else is square, including the panels, menus and dialogs that hold controls.
+- Flat: no gradients, glows or bevels.
+
+**Type**
+
+- All text is Urbanist, through `--font-family`. The only other font is the icon font, used only through `<app-icon>`.
+- Sizes come from the `--font-size-*` scale (rem). UI text is `--font-size-0`, reading text and inputs `--font-size-1`.
+- Eyebrows and button labels are capitals set at the x-height: `text-transform: uppercase` with `--font-size-caps-1` or `--font-size-caps-2`, semibold, with `--tracking-eyebrow` or `--tracking-caps`. Never `font-variant: small-caps`: Urbanist has no real small caps, and the browser's fake ones are thin. Write the text in sentence case.
+- Urbanist has no tabular figures and its digits differ in width. A counter that changes sets each digit in a fixed-width cell, or its numbers jitter.
+
+**Stylesheets and controls**
+
+- `angular.json` loads global styles in this order: normalize.css, the icon font's `@font-face`, `tokens.css`, `styles.css` (base), `styles/controls.css`. Base and control rules must win ties with normalize.css by loading after it.
+- Write focus styles on a class (`.btn:focus-visible`) or rely on the base rule in `styles.css`. A bare `:focus-visible` loses to normalize.css's `:-moz-focusring` rule in Firefox.
+- Native elements styled as controls are attribute directives (the component-selector lint rule requires element selectors), with their styles in `controls.css`. Buttons: `<button appButton="primary" type="button">`. A bare `appButton` is secondary, and an icon-only button needs an `aria-label`.
+- Build a missing component from the spec in the showcase's CSS: text field, checkbox, tabs, menu, tooltip, dialog, toast, status notice, HUD meter, digit-cell counter.
+- Icons are Material Symbols Sharp, always through `<app-icon name="close" />` (names from fonts.google.com/icons; `size="sm"` or `"lg"`). Never put an icon name in text with a hand-written font-family: the `.icon` class resets the uppercase and letter-spacing that would break the ligature, and the component hides the name from screen readers. Only the weight axis is loaded; ask before adding the fill, grade or optical-size files (they add 0.3 to 2.9 MB).

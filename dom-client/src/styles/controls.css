@@ -1,0 +1,160 @@
+/*
+ * Controls: the global styles behind the UI directives in src/app/ui/.
+ * Loaded last (see angular.json). Directives can't carry styles, so the
+ * classes they set on their host live here. Values come from tokens.css only.
+ *
+ * Rounded means interactive: every control here gets --radius-control.
+ */
+
+/* Button: src/app/ui/button.ts sets these classes. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: var(--control-height);
+  padding: 0 var(--space-13);
+  border: var(--line-width) solid transparent;
+  border-radius: var(--radius-control);
+  font-family: var(--font-family);
+  font-size: var(--font-size-caps-1);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-instant) var(--ease-standard),
+    color var(--duration-instant) var(--ease-standard),
+    border-color var(--duration-instant) var(--ease-standard);
+}
+
+/* (0,2,0): ties with normalize.css's [type='button']:-moz-focusring and wins by loading later. */
+.btn:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.btn-lg {
+  min-height: var(--control-height-lg);
+  padding: 0 var(--space-21);
+  font-size: var(--font-size-caps-2);
+}
+
+.btn-icon {
+  width: var(--control-height);
+  padding: 0;
+}
+
+.btn-lg.btn-icon {
+  width: var(--control-height-lg);
+}
+
+/* Primary: raspberry fill, black text. One per view. */
+.btn-primary {
+  background: var(--color-raspberry-500);
+  color: var(--color-text-on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--color-raspberry-400);
+}
+
+.btn-primary:active {
+  background: var(--color-raspberry-600);
+}
+
+/* Secondary: a black area that warms to raspberry. */
+.btn-secondary {
+  background: var(--color-void);
+  color: var(--color-text-strong);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-raspberry-500);
+  color: var(--color-raspberry-300);
+}
+
+.btn-secondary:active {
+  background: var(--color-raspberry-900);
+  border-color: var(--color-raspberry-500);
+  color: var(--color-raspberry-300);
+}
+
+/* Ghost: no fill until touched. */
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.btn-ghost:hover {
+  background: var(--color-overlay-hover);
+  color: var(--color-text-strong);
+}
+
+.btn-ghost:active {
+  background: var(--color-overlay-press);
+  color: var(--color-text-strong);
+}
+
+/* Danger: outlined until hovered, then filled with black text. */
+.btn-danger {
+  background: transparent;
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.btn-danger:hover {
+  background: var(--color-danger);
+  color: var(--color-text-on-accent);
+}
+
+.btn-danger:active {
+  background: color-mix(in oklab, var(--color-danger) 82%, var(--color-void));
+  color: var(--color-text-on-accent);
+}
+
+/*
+ * Icon: src/app/ui/icon.ts sets these classes. Material Symbols Sharp draws an icon
+ * from its name through a ligature ("close" becomes the close glyph), so an icon must
+ * undo what a button label does to its text: uppercase breaks the name, and Chrome
+ * turns ligatures off when letter-spacing isn't 0. The fixed 1em box and clipping
+ * keep the name from showing at full width while the font loads.
+ */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  font-family: var(--font-family-icons);
+  font-size: var(--icon-md);
+  font-style: normal;
+  font-weight: var(--icon-weight);
+  font-feature-settings: 'liga';
+  letter-spacing: normal;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  user-select: none;
+}
+
+.icon-sm {
+  font-size: var(--icon-sm);
+}
+
+.icon-lg {
+  font-size: var(--icon-lg);
+}
+
+/* Disabled: after the variants so it wins at equal specificity. */
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  background: var(--color-surface-2);
+  border-color: transparent;
+  color: var(--color-text-faint);
+  cursor: not-allowed;
+}

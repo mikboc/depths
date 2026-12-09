@@ -30,14 +30,14 @@ The strategy only needs to support several agents working at once in separate wo
 
 ## Current state
 
-| Path          | Now                                                           | Planned                                                                 |
-| ------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `dom/`        | Doesn't exist                                                 | The game: TypeScript + WebGL, independent of Angular                    |
-| `dom-client/` | Angular 22 template from the CLI; dev server port set to 8008 | Site shell, age gate, game UI layer (an adapter over the game)          |
-| `deployment/` | Empty (`.gitkeep`)                                            | Ansible: first-time server setup and hardening, nginx, deploying builds |
-| `.docs/`      | Doesn't exist                                                 | Durable project documents (rule 3)                                      |
-| Backend       | None                                                          | If one is ever needed, it goes in this repo as a new top-level folder   |
-| Tooling       | Root npm workspace, ESLint, Prettier, husky pre-commit hook   | String-substitution tool (see **Content**), e2e tests                   |
+| Path          | Now                                                                                                                                                                            | Planned                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `dom/`        | Doesn't exist                                                                                                                                                                  | The game: TypeScript + WebGL, independent of Angular                    |
+| `dom-client/` | Angular 22 shell with no routes yet; dev server port 8008. Design system: tokens, base styles, Urbanist, Material Symbols Sharp icons, the button directive and icon component | Site shell, age gate, game UI layer (an adapter over the game)          |
+| `deployment/` | Empty (`.gitkeep`)                                                                                                                                                             | Ansible: first-time server setup and hardening, nginx, deploying builds |
+| `.docs/`      | The design system (`design-system.md`) and its showcase page                                                                                                                   | Durable project documents (rule 3)                                      |
+| Backend       | None                                                                                                                                                                           | If one is ever needed, it goes in this repo as a new top-level folder   |
+| Tooling       | Root npm workspace, ESLint, Prettier, husky pre-commit hook, CSS token check                                                                                                   | String-substitution tool (see **Content**), e2e tests                   |
 
 ## Architecture
 
@@ -50,7 +50,8 @@ The strategy only needs to support several agents working at once in separate wo
 
 - Angular 22.3, TypeScript 6 (strict mode is TS 6's default, so `tsconfig.json` doesn't set it), Vitest 5 via the Angular unit-test builder.
 - **Zoneless.** There is no `zone.js`. `requestAnimationFrame`, timers and WebGL callbacks don't trigger change detection. The adapter pushes game state to the UI through signals.
-- `dom-client/CLAUDE.md` holds the Angular CLI's TypeScript and Angular conventions. Follow it for all Angular code.
+- `dom-client/CLAUDE.md` holds the Angular CLI's TypeScript and Angular conventions and the design-system rules. Follow it for all Angular code, templates and styles.
+- **Every CSS custom property is defined in `dom-client/src/styles/tokens.css`**, and nowhere else. `npm run check:tokens` enforces it in the pre-commit hook. Global styles are loaded through the `styles` array in `dom-client/angular.json`.
 - The Angular CLI MCP server is configured in the root `.mcp.json` and runs from the root `node_modules`, so `npm ci` must have run first. Pass `dom-client` as the workspace path to its tools.
 - The dev server port is 8008. In a non-interactive shell, `ng serve` fails rather than prompting when the port is taken: find out what holds it instead of switching ports.
 
@@ -64,11 +65,12 @@ npm start              # client dev server on http://localhost:8008
 npm test               # client unit tests (Vitest)
 npm run build          # client production build -> dom-client/dist/dom-client/browser/
 npm run lint           # ESLint, whole repo
+npm run check:tokens   # CSS custom properties: defined only in tokens.css, never invented
 npm run typecheck      # each workspace's typecheck script
 npm run format         # Prettier --write; format:check only checks
 ```
 
-- **Pre-commit hook** (`.husky/pre-commit`): `lint-staged` runs `eslint --fix` and `prettier --write` on staged files, then `npm run typecheck` runs. The client's type check uses `ngc`, which catches template errors that `tsc` misses.
+- **Pre-commit hook** (`.husky/pre-commit`): `lint-staged` runs `eslint --fix` and `prettier --write` on staged files, then `npm run check:tokens` and `npm run typecheck` run. The client's type check uses `ngc`, which catches template errors that `tsc` misses.
 - **ESLint** is configured in `eslint.config.mjs`. Its `dom/**` block enforces the Architecture rules (no Angular or client imports, no `Math.random`): don't weaken it to get code through.
 - **Line endings** are LF everywhere, Windows checkouts included (`.gitattributes`).
 - **npm 11 blocks dependency install scripts** unless approved. The current tree builds, tests and serves with all of them blocked (`esbuild`, `lmdb`, `msgpackr-extract`, `@parcel/watcher`). Approve a package's scripts (`npm approve-scripts`) only when something fails without them, and say which.

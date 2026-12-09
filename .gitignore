@@ -14,8 +14,12 @@ dist/
 .vault_pass*
 *vault-password*
 
-# Claude Code: personal settings stay local; shared .claude/ files are committed
+# Claude Code: personal settings and agent worktrees stay local; shared .claude/ files are committed
 .claude/settings.local.json
+.claude/worktrees/
+
+# Screenshots and snapshots the Playwright MCP server writes to the repo root
+.playwright-mcp/
 
 # OS and editors
 .DS_Store

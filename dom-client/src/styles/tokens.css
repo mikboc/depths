@@ -1,0 +1,144 @@
+/*
+ * Depths design tokens. Dark theme only.
+ *
+ * This is the only file in the repo that may define CSS custom properties.
+ * tools/check-css-tokens.mjs (pre-commit) fails the commit when a custom
+ * property is defined anywhere else, or when var() names one not defined here.
+ *
+ * Colours were picked in OKLCH and checked against WCAG 2.2 AA:
+ * 4.5:1 for text, 3:1 for control edges and focus. Neutrals carry a faint
+ * raspberry tint (chroma 0.005, hue 4) so grey and accent read as one family.
+ *
+ * Breakpoints can't be custom properties (media queries don't read them).
+ * Use these literals: 610px, 987px, 1597px.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Neutrals. Elevation: void (sunken) < 0 < 1 < 2 < 3. */
+  --color-void: #000000; /* true black: the stage, input wells, secondary buttons. Areas only, never lines. */
+  --color-surface-0: #353232; /* page */
+  --color-surface-1: #3c3839; /* panels: brighter fill + hairline */
+  --color-surface-2: #433e3f; /* menus, tooltips: + shadow-2 */
+  --color-surface-3: #494546; /* dialogs, toasts: + shadow-3 */
+  --color-hairline: rgb(255 255 255 / 0.09);
+  --color-line-control: #a49c9e; /* edges of inputs and checkboxes, 3.5:1 or more on every surface */
+  --color-overlay-hover: rgb(255 255 255 / 0.06);
+  --color-overlay-press: rgb(255 255 255 / 0.1);
+
+  /* Text */
+  --color-text-strong: #fbf5f6; /* headings, labels on void */
+  --color-text: #eae2e4; /* body */
+  --color-text-muted: #cbc1c3; /* secondary text, 5.3:1 on surface-3 */
+  --color-text-faint: #8d8385; /* disabled and placeholder only, never content */
+  --color-text-on-accent: #000000; /* on raspberry and status fills */
+
+  /* Raspberry */
+  --color-raspberry-100: #ffced9;
+  --color-raspberry-300: #fe9cb5; /* raspberry as text: links, eyebrows, focus ring */
+  --color-raspberry-400: #f6558a; /* fill, hover */
+  --color-raspberry-500: #ed3179; /* fill */
+  --color-raspberry-600: #df2d71; /* fill, pressed */
+  --color-raspberry-800: #5c192f; /* selected backgrounds */
+  --color-raspberry-900: #330817; /* pressed black surfaces */
+  --color-focus: var(--color-raspberry-300);
+
+  /* Status: text and icons on any surface, or fills with black text. Never colour alone. */
+  --color-danger: #ff9b6d;
+  --color-warning: #fdbe45;
+  --color-success: #60db89;
+  --color-info: #7fbef3;
+
+  /* Type. One text family. Sizes step by √φ (1.272) from 10pt; every second step is ×φ. */
+  --font-family: 'Urbanist', ui-sans-serif, system-ui, sans-serif;
+  --font-family-icons: 'Material Symbols Sharp Variable'; /* icons only, through <app-icon> */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --font-size-n1: 0.6551rem; /* 10.5px: fine print only */
+  --font-size-0: 0.8333rem; /* 13.3px = 10pt: UI, labels, HUD */
+  --font-size-1: 1.06rem; /* 17px: reading text, inputs */
+  --font-size-2: 1.3484rem; /* 21.6px: h4 */
+  --font-size-3: 1.7152rem; /* 27.4px: h3 */
+  --font-size-4: 2.1817rem; /* 34.9px: h2 */
+  --font-size-5: 2.7752rem; /* 44.4px: h1 */
+  --font-size-6: 3.5301rem; /* 56.5px: display */
+  --font-size-7: 4.4904rem; /* 71.8px */
+  --font-size-8: 5.7119rem; /* 91.4px: title screen */
+
+  /*
+   * Small caps. Urbanist has no smcp feature, so browsers would fake small caps
+   * with thin, shrunken capitals. Instead: uppercase set at the x-height of a step
+   * (step × 5/7, from Urbanist's x-height 0.5em and cap height 0.7em).
+   */
+  --font-size-caps-1: 0.7571rem; /* 12.1px: eyebrows, buttons */
+  --font-size-caps-2: 0.9631rem; /* 15.4px: large buttons */
+
+  --leading-tight: 1.1; /* display and headings */
+  --leading-ui: 1.272; /* controls, labels, HUD */
+  --leading-body: 1.618; /* reading text */
+  --tracking-display: -0.02em;
+  --tracking-caps: 0.08em;
+  --tracking-eyebrow: 0.14em;
+  --measure: 66ch;
+
+  /* Space. Golden ratio from 2px, rounded to whole pixels: the Fibonacci numbers. */
+  --space-2: 2px;
+  --space-3: 3px;
+  --space-5: 5px;
+  --space-8: 8px;
+  --space-13: 13px;
+  --space-21: 21px;
+  --space-34: 34px;
+  --space-55: 55px;
+  --space-89: 89px;
+  --space-144: 144px;
+
+  /* Shape. Rounded means interactive: only things you click, type into or toggle. */
+  --radius-control: 4px;
+  --line-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  /* Controls and icons, on the same scale. */
+  --control-height: 34px;
+  --control-height-lg: 55px;
+  --control-box: 21px; /* checkbox, radio */
+  --icon-sm: 13px;
+  --icon-md: 21px;
+  --icon-lg: 34px;
+  --icon-weight: 300; /* Material Symbols weight axis (100-700): lighter than its default 400, to sit with the text */
+
+  /* Elevation shadows (2 and 3 only). Offsets and blurs from the spacing scale. */
+  --shadow-2: 0 2px 5px rgb(0 0 0 / 0.28), 0 8px 21px rgb(0 0 0 / 0.22);
+  --shadow-3: 0 3px 8px rgb(0 0 0 / 0.32), 0 21px 55px rgb(0 0 0 / 0.44);
+
+  /* Motion. Durations are Fibonacci milliseconds. */
+  --duration-instant: 89ms; /* colour changes on hover and press */
+  --duration-fast: 144ms; /* small things appearing: tooltips, checks */
+  --duration-base: 233ms; /* menus, panels */
+  --duration-slow: 377ms; /* dialogs */
+  --duration-scene: 610ms; /* route and scene changes */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Layers, bottom to top. The game canvas sits at 0. */
+  --layer-hud: 13;
+  --layer-sticky: 21;
+  --layer-overlay: 34; /* menus, tooltips */
+  --layer-dialog: 55;
+  --layer-toast: 89;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-scene: 0ms;
+  }
+}

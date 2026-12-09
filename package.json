@@ -11,6 +11,7 @@
     "build": "npm run build -w dom-client",
     "test": "npm test -w dom-client",
     "lint": "eslint .",
+    "check:tokens": "node tools/check-css-tokens.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
@@ -32,6 +33,7 @@
     "typescript-eslint": "^8.75.0"
   },
   "dependencies": {
+    "@fontsource-variable/material-symbols-sharp": "^5.3.12",
     "normalize.css": "^8.0.1"
   }
 }
