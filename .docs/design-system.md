@@ -12,11 +12,11 @@ This document holds the reasoning. The rules agents follow are the short list in
 | Base element styles      | `dom-client/src/styles.css`                                                         |
 | Control styles           | `dom-client/src/styles/controls.css`                                                |
 | UI directives and icon   | `dom-client/src/app/ui/`                                                            |
-| Font files and licence   | `dom-client/src/fonts/urbanist/`                                                    |
+| Font files and licence   | `dom-client/public/fonts/urbanist/`, declared in `dom-client/src/styles/fonts.css`  |
 | Showcase (living sample) | `.docs/design-system/index.html`                                                    |
 | Token check              | `tools/check-css-tokens.mjs`, run by `npm run check:tokens` and the pre-commit hook |
 
-**The showcase** loads the client's real stylesheets, so it shows the system as the app renders it. Run `npm ci` first (it links `node_modules/normalize.css`), then open `.docs/design-system/index.html` in Chrome straight from disk. That was tested; other browsers may refuse to load fonts from `file:` URLs, in which case serve the repo root over HTTP. Components the client hasn't built yet (fields, tabs, overlays, HUD) are specified in the showcase's own CSS, which is the starting point when one is built.
+**The showcase** loads the client's real stylesheets, so it shows the system as the app renders it. Run `npm ci` first (it links `node_modules/normalize.css` and the icon font), then open `.docs/design-system/index.html` in Chrome straight from disk. That was tested; other browsers may refuse to load fonts from `file:` URLs, in which case serve the repo root over HTTP. The app declares Urbanist in `src/styles/fonts.css`, from `/fonts/`, which only its own server resolves. The showcase skips that file and declares its own `@font-face` for the same files. Both can't be loaded at once: a second `@font-face` with the same descriptors doesn't replace the first, so Chrome would still try the unreachable one. Components the client hasn't built yet (fields, tabs, overlays, HUD) are specified in the showcase's own CSS, which is the starting point when one is built.
 
 ## Tokens and the token check
 
@@ -44,7 +44,7 @@ Colours were chosen in OKLCH and checked against WCAG 2.2 AA: 4.5:1 for text, 3:
 
 ## Type
 
-**One text family: Urbanist** (icons use their own font, see **Icons**), variable weight 100 to 900, self-hosted as two woff2 subsets (Latin, 27.7 KB; Latin Extended, 16.6 KB) taken from Google Fonts' build of the open-source font. The `url()` in `styles.css` is relative, so the Angular build copies the files with content hashes. The SIL Open Font License travels with it: `OFL.txt` is copied to `fonts/urbanist/` in the build output.
+**One text family: Urbanist** (icons use their own font, see **Icons**), variable weight 100 to 900, self-hosted as two woff2 subsets (Latin, 27.7 KB; Latin Extended, 16.6 KB) taken from Google Fonts' build of the open-source font. They live in `dom-client/public/fonts/urbanist/`, declared in `src/styles/fonts.css`, and are served as they are at `/fonts/urbanist/`, next to the SIL Open Font License (`OFL.txt`) that travels with them. `index.html` preloads the Latin file so the download starts before the stylesheet is read; the Latin Extended file loads only when a page uses one of its characters. The file names carry no content hash, so give a changed font file a new name, or browsers may keep the cached one.
 
 The font file was inspected before choosing it:
 
@@ -86,9 +86,10 @@ Breakpoints are 610, 987 and 1597 px. They are literals, because media queries c
 
 1. `normalize.css` (v8.0.1, from `node_modules`)
 2. `@fontsource-variable/material-symbols-sharp/index.css`: the icon font's `@font-face`, nothing else
-3. `src/styles/tokens.css`
-4. `src/styles.css`
-5. `src/styles/controls.css`
+3. `src/styles/fonts.css`: Urbanist's `@font-face`, nothing else
+4. `src/styles/tokens.css`
+5. `src/styles.css`
+6. `src/styles/controls.css`
 
 Base styles load after normalize.css and override what clashes with the system. Line numbers refer to `node_modules/normalize.css/normalize.css`:
 

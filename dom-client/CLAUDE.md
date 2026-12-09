@@ -93,7 +93,7 @@ Dark only: flat, square, grey surfaces, true black and raspberry accents, one ty
 
 **Stylesheets and controls**
 
-- `angular.json` loads global styles in this order: normalize.css, the icon font's `@font-face`, `tokens.css`, `styles.css` (base), `styles/controls.css`. Base and control rules must win ties with normalize.css by loading after it.
+- `angular.json` loads global styles in this order: normalize.css, the icon font's `@font-face`, `styles/fonts.css` (Urbanist's `@font-face`, files in `public/fonts/urbanist/`), `tokens.css`, `styles.css` (base), `styles/controls.css`. Base and control rules must win ties with normalize.css by loading after it.
 - Write focus styles on a class (`.btn:focus-visible`) or rely on the base rule in `styles.css`. A bare `:focus-visible` loses to normalize.css's `:-moz-focusring` rule in Firefox.
 - Native elements styled as controls are attribute directives (the component-selector lint rule requires element selectors), with their styles in `controls.css`. Buttons: `<button appButton="primary" type="button">`. A bare `appButton` is secondary, and an icon-only button needs an `aria-label`.
 - Build a missing component from the spec in the showcase's CSS: text field, checkbox, tabs, menu, tooltip, dialog, toast, status notice, HUD meter, digit-cell counter.
