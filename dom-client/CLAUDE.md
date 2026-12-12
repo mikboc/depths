@@ -82,6 +82,7 @@ Dark only: flat, square, grey surfaces, true black and raspberry accents, one ty
 - Use only tokens that exist. `npm run check:tokens` (also in the pre-commit hook) fails on a `var()` that `tokens.css` doesn't define and on definitions anywhere else.
 - Name tokens in full. Never build a name at runtime (`` `var(--color-${x})` ``): the check can't verify it. Map values to full names instead.
 - Spacing, sizes, radii, durations and layers come from the tokens, not literals. Breakpoints are the exception: media queries can't read tokens, so use the literals 610, 987 and 1597 px.
+- A section that doesn't fill the page wraps its content in `.content-band` (1280 px, centred, with a gutter), inside the section so the background runs the full width. Cap paragraphs at `--measure`.
 
 **Colour**
 

@@ -1,0 +1,24 @@
+.home--hero {
+  padding-block: var(--space-89);
+  background: var(--color-void);
+}
+
+.home--hero .content-band {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-34);
+}
+
+h1 {
+  font-size: var(--font-size-7);
+}
+
+@media (max-width: 610px) {
+  .home--hero {
+    padding-block: var(--space-55);
+  }
+
+  h1 {
+    font-size: var(--font-size-5);
+  }
+}

@@ -82,7 +82,7 @@
   --tracking-display: -0.02em;
   --tracking-caps: 0.08em;
   --tracking-eyebrow: 0.14em;
-  --measure: 66ch;
+  --measure: 66ch; /* reading width: about 87 characters of Urbanist, whose 0 (1ch) is wide */
 
   /* Space. Golden ratio from 2px, rounded to whole pixels: the Fibonacci numbers. */
   --space-2: 2px;
@@ -95,6 +95,8 @@
   --space-55: 55px;
   --space-89: 89px;
   --space-144: 144px;
+
+  --content-width: 1280px; /* the content band, gutters not included */
 
   /* Shape. Rounded means interactive: only things you click, type into or toggle. */
   --radius-control: 4px;

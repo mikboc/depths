@@ -128,3 +128,14 @@ aside {
   padding: 0;
   margin: 0;
 }
+
+/*
+ * The content band: centres a section's content and keeps a gutter on small screens.
+ * Put it inside the section, so the section's background runs the full width.
+ */
+.content-band {
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--space-21));
+  margin-inline: auto;
+  padding-inline: var(--space-21);
+}

@@ -68,11 +68,13 @@ The font file was inspected before choosing it:
 | `--font-size-7`  | 71.8 | Display, large        |
 | `--font-size-8`  | 91.4 | Title screen          |
 
-Weights: light 300 for display, regular 400 for body, medium 500 for UI, semibold 600 for headings and capitals. Line heights: 1.1 for headings, 1.272 (√φ) for UI, 1.618 (φ) for reading text, at most 66 characters a line.
+Weights: light 300 for display, regular 400 for body, medium 500 for UI, semibold 600 for headings and capitals. Line heights: 1.1 for headings, 1.272 (√φ) for UI, 1.618 (φ) for reading text. Reading text is at most `--measure` (66ch) wide. `ch` is the width of a "0", which is wide in Urbanist, so that holds about 87 average characters. Don't go wider: 70ch is already about 94, and 90ch about 120.
 
 ## Space, sizes and motion
 
 Spacing is the golden ratio from 2 px, rounded to whole pixels, which gives the Fibonacci numbers: 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. The same numbers set control heights (34 px, 55 px for large buttons), checkbox size (21 px), icon sizes (13, 21, 34 px), shadow offsets and blurs, motion durations (89, 144, 233, 377, 610 ms) and z-index layers (13 HUD, 21 sticky, 34 overlays, 55 dialogs, 89 toasts). Under `prefers-reduced-motion` every duration token is 0.
+
+**Content band.** Sections that don't fill the page keep their content in `.content-band` (`styles.css`): centred, at most `--content-width` (1280 px), with a 21 px gutter on small screens. It goes inside the section, so the background still runs the full width. Paragraphs inside it are capped at `--measure`.
 
 Breakpoints are 610, 987 and 1597 px. They are literals, because media queries can't read custom properties.
 
