@@ -1,15 +1,22 @@
 <div class="app-shell">
-  <aside>
-    <img src="logo.svg" alt="Aramuto brand logo" />
-    <menu>
-      <li>
-        <a href="">News and Updates</a>
-      </li>
-      <li>
-        <a href="">Play DOM</a>
-      </li>
-    </menu>
-  </aside>
+  <header>
+    <img ngSrc="logo.svg" width="45" height="45" priority alt="Aramuto" />
+    <nav aria-label="Main">
+      <ul>
+        @for (item of menu(); track item.reference) {
+          <li>
+            <a
+              class="menu-link"
+              [routerLink]="item.reference"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+              >{{ item.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+  </header>
 
   <main>
     <router-outlet />

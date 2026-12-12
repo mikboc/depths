@@ -6,6 +6,10 @@ export const PageConfiguration: Routes = [
     loadComponent: () => import('./home/home').then((r) => r.Home),
   },
   {
+    path: 'dom',
+    loadComponent: () => import('./dom/dom').then((r) => r.Dom),
+  },
+  {
     path: '',
     redirectTo: 'home',
     pathMatch: 'full',

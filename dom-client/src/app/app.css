@@ -1,21 +1,79 @@
 .app-shell {
-  width: 100vw;
   height: 100vh;
+  height: 100dvh;
   display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: 45px 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--control-height-lg) minmax(0, 1fr);
+}
 
-  aside {
-    background-color: var(--color-void);
-    border-bottom: 1px solid var(--color-hairline);
-    padding: var(--space-5);
-    display: flex;
-    flex-direction: row;
-    align-items: center;
+header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-21);
+  padding: 0 var(--space-13);
+  background: var(--color-void);
+  border-bottom: var(--line-width) solid var(--color-hairline);
+}
 
-    img {
-      height: 100%;
-      aspect-ratio: auto;
-    }
-  }
+img {
+  flex: none;
+}
+
+nav,
+ul {
+  height: 100%;
+}
+
+ul {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--space-13);
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-0);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-instant) var(--ease-standard),
+    color var(--duration-instant) var(--ease-standard);
+}
+
+.menu-link:hover {
+  background: var(--color-overlay-hover);
+  color: var(--color-text-strong);
+}
+
+/* The link fills the bar, so an outer ring would be cut off by the viewport edge. */
+.menu-link:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+.menu-link.is-active {
+  color: var(--color-text-strong);
+}
+
+/* Sits over the header's hairline. */
+.menu-link.is-active::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(-1 * var(--line-width));
+  height: var(--focus-width);
+  background: var(--color-raspberry-500);
+}
+
+/* Pages scroll here, under the fixed bar. */
+main {
+  overflow: auto;
 }
