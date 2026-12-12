@@ -58,7 +58,7 @@
   --font-weight-semibold: 600;
 
   --font-size-n1: 0.6551rem; /* 10.5px: fine print only */
-  --font-size-0: 0.8333rem; /* 13.3px = 10pt: UI, labels, HUD */
+  --font-size-0: 0.8333rem; /* 13.3px = 10pt: UI, hints, HUD */
   --font-size-1: 1.06rem; /* 17px: reading text, inputs */
   --font-size-2: 1.3484rem; /* 21.6px: h4 */
   --font-size-3: 1.7152rem; /* 27.4px: h3 */
@@ -73,7 +73,7 @@
    * with thin, shrunken capitals. Instead: uppercase set at the x-height of a step
    * (step × 5/7, from Urbanist's x-height 0.5em and cap height 0.7em).
    */
-  --font-size-caps-1: 0.7571rem; /* 12.1px: eyebrows, buttons */
+  --font-size-caps-1: 0.7571rem; /* 12.1px: eyebrows, buttons, field labels */
   --font-size-caps-2: 0.9631rem; /* 15.4px: large buttons */
 
   --leading-tight: 1.1; /* display and headings */

@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
+import { AppState } from './services/app-state';
 
 describe('App', () => {
   let fixture: ComponentFixture<App>;
@@ -18,6 +19,10 @@ describe('App', () => {
     element = fixture.nativeElement;
     await fixture.whenStable();
   });
+
+  function consent(): void {
+    TestBed.inject(AppState).setConsent(true);
+  }
 
   async function visit(url: string): Promise<string> {
     await TestBed.inject(Router).navigateByUrl(url);
@@ -37,7 +42,19 @@ describe('App', () => {
     ]);
   });
 
+  it('should cover the site with the age gate until consent', async () => {
+    const shell = element.querySelector('.app-shell')!;
+    expect(element.querySelector('app-age-gate')).toBeTruthy();
+    expect(shell.hasAttribute('inert')).toBe(true);
+
+    consent();
+    await fixture.whenStable();
+    expect(element.querySelector('app-age-gate')).toBeNull();
+    expect(shell.hasAttribute('inert')).toBe(false);
+  });
+
   it('should show the DOM page and mark its link as current', async () => {
+    consent();
     expect(await visit('/p/dom')).toBe('/p/dom');
     expect(element.querySelector('main app-dom')).toBeTruthy();
 

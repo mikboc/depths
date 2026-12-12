@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { consentGuard } from '../guards/consent.guard';
 
 export const PageConfiguration: Routes = [
   {
@@ -7,6 +8,7 @@ export const PageConfiguration: Routes = [
   },
   {
     path: 'dom',
+    canActivate: [consentGuard],
     loadComponent: () => import('./dom/dom').then((r) => r.Dom),
   },
   {

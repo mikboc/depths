@@ -1,0 +1,34 @@
+/*
+ * Covers the whole site, and scrolls when the form is taller than the screen. The
+ * padding puts the logo where the top bar shows it, so it stays put when the
+ * gate lifts. The gradient is the one exception to the flat look.
+ */
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-dialog);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-13);
+  padding: var(--space-5) var(--space-13) var(--space-21);
+  overflow: auto;
+  background: var(--color-void)
+    radial-gradient(ellipse at bottom, var(--color-surface-0), var(--color-void) 89%) no-repeat;
+}
+
+.gate {
+  display: grid;
+  gap: var(--space-21);
+  width: 100%;
+  max-width: calc(3 * var(--space-144));
+  margin: auto;
+  padding: var(--space-34);
+  background: var(--color-surface-1);
+  border: var(--line-width) solid var(--color-hairline);
+}
+
+.gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-13);
+}

@@ -1,0 +1,14 @@
+<img ngSrc="logo.svg" width="45" height="45" [priority]="true" alt="Aramuto" />
+
+<form class="gate" [formRoot]="form">
+  <h1 id="age-gate-title">Adults only</h1>
+  <p id="age-gate-notice">
+    This site is unrated. It contains graphic and explicit content, and you must be 18 or older to
+    enter.
+  </p>
+  <app-age-selector label="Date of birth" [formField]="form.birthdate" />
+  <div class="gate-actions">
+    <button appButton="primary" type="submit">Enter</button>
+    <button appButton type="button" (click)="refuse()">Leave</button>
+  </div>
+</form>

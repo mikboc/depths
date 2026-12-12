@@ -1,6 +1,6 @@
-<div class="app-shell">
+<div class="app-shell" [attr.inert]="consent() ? null : ''">
   <header>
-    <img ngSrc="logo.svg" width="45" height="45" priority alt="Aramuto" />
+    <img ngSrc="logo.svg" width="45" height="45" [priority]="true" alt="Aramuto" />
     <nav aria-label="Main">
       <ul>
         @for (item of menu(); track item.reference) {
@@ -22,3 +22,7 @@
     <router-outlet />
   </main>
 </div>
+
+@if (!consent()) {
+  <app-age-gate />
+}
