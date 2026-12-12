@@ -1,5 +1,6 @@
 import { inject } from '@angular/core';
 import { AppState } from './services/app-state';
+import { Logger } from './services/logger';
 import { StorageReader } from './utilities/storage-reader';
 
 export function initializationChecks() {
@@ -9,5 +10,5 @@ export function initializationChecks() {
     state.setConsent(storedState.consented);
   }
 
-  console.info('APPLICATION STATE INITIALIZED');
+  inject(Logger).log('APPLICATION STATE INITIALIZED');
 }

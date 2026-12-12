@@ -58,6 +58,12 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
 - Use the `inject()` function instead of constructor injection
 
+## Environment and logging
+
+- Log through the `Logger` service (`src/app/services/logger.ts`), never `console`: ESLint rejects it. `log()` prints in development only, `error()` always prints.
+- Suppressed messages still ship in the production JavaScript. Never log anything secret or explicit.
+- Inject `ENVIRONMENT` (`src/app/environment.token.ts`) to read the environment. Never import `environment.ts` directly. It holds the production values; `angular.json` replaces it with `environment.development.ts` in the `development` configuration. A new setting goes in `environment.model.ts` and both files.
+
 ## Pages and routing
 
 - A routed component is a page: the composite root for the purpose it serves. Declare every one in `src/app/pages/<name>/`, and nowhere else.

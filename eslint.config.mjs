@@ -26,6 +26,7 @@ export default defineConfig(
         'error',
         { type: 'attribute', prefix: 'app', style: 'camelCase' },
       ],
+      'no-console': 'error',
       'no-restricted-syntax': [
         'error',
         {
@@ -36,6 +37,11 @@ export default defineConfig(
         },
       ],
     },
+  },
+  // Logger wraps the console. main.ts reports a failed start, when there is no injector yet.
+  {
+    files: ['dom-client/src/app/services/logger.ts', 'dom-client/src/main.ts'],
+    rules: { 'no-console': 'off' },
   },
   {
     files: ['dom-client/**/*.html'],
