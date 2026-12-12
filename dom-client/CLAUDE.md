@@ -58,6 +58,13 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
 - Use the `inject()` function instead of constructor injection
 
+## Pages and routing
+
+- A routed component is a page: the composite root for the purpose it serves. Declare every one in `src/app/pages/<name>/`, and nowhere else.
+- Every page lives under `/p/`. `src/app/app.routes.ts` only lazy-loads `src/app/pages/page.routes.ts` at `p`; register pages in `page.routes.ts`, each with `loadComponent`.
+- Keep the `**` route last in `app.routes.ts`. The router takes the first match, so listed earlier it sends every page to home.
+- The top bar's links come from the `menu` signal in `src/app/app.ts`. A page that belongs there also needs a `{ reference: '/p/<name>', label }` entry.
+
 ## Design system
 
 Dark only: flat, square, grey surfaces, true black and raspberry accents, one typeface. The reasoning, the contrast figures and the component specs are in `.docs/design-system.md`; `.docs/design-system/index.html` shows it all rendered from the real stylesheets. Follow these rules in every template and stylesheet.
