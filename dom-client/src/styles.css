@@ -139,3 +139,23 @@ aside {
   margin-inline: auto;
   padding-inline: var(--space-21);
 }
+
+/* Elevation 1: a square panel, or card, that groups content. */
+.panel {
+  display: grid;
+  gap: var(--space-13);
+  align-content: start;
+  padding: var(--space-21);
+  background: var(--color-surface-1);
+  border: var(--line-width) solid var(--color-hairline);
+}
+
+/* A small line above a title. Write it in sentence case. */
+.eyebrow {
+  color: var(--color-raspberry-300);
+  font-size: var(--font-size-caps-1);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: var(--leading-ui);
+  text-transform: uppercase;
+}

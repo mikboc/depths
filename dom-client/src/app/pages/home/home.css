@@ -13,6 +13,66 @@ h1 {
   font-size: var(--font-size-7);
 }
 
+.home--news {
+  padding-block: var(--space-55);
+}
+
+.home--news .content-band {
+  display: grid;
+  gap: var(--space-34);
+}
+
+/* A line down the left with a square marker beside each card, raspberry on the newest. */
+.timeline {
+  width: 100%;
+  /* The reading width, plus the marker track and the card's padding and border. */
+  max-width: calc(var(--measure) + var(--space-34) + 2 * var(--space-21) + 2 * var(--line-width));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  padding-left: var(--space-34);
+}
+
+.timeline li:not(:last-child) {
+  padding-bottom: var(--space-34);
+}
+
+.timeline li::before,
+.timeline li::after {
+  content: '';
+  position: absolute;
+}
+
+.timeline li::before {
+  top: 0;
+  bottom: 0;
+  left: var(--space-3);
+  width: var(--space-2);
+  background: var(--color-surface-3);
+}
+
+/* The line starts at the newest marker. */
+.timeline li:first-child::before {
+  top: calc(var(--space-21) + var(--space-5));
+}
+
+/* Level with the date on the card. */
+.timeline li::after {
+  top: calc(var(--space-21) + var(--space-5));
+  left: 0;
+  width: var(--space-8);
+  height: var(--space-8);
+  background: var(--color-line-control);
+}
+
+.timeline li:first-child::after {
+  background: var(--color-raspberry-500);
+}
+
 @media (max-width: 610px) {
   .home--hero {
     padding-block: var(--space-55);
@@ -20,5 +80,13 @@ h1 {
 
   h1 {
     font-size: var(--font-size-5);
+  }
+
+  .home--news {
+    padding-block: var(--space-34);
+  }
+
+  .timeline li {
+    padding-left: var(--space-21);
   }
 }
