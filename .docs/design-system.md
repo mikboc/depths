@@ -48,25 +48,25 @@ Colours were chosen in OKLCH and checked against WCAG 2.2 AA: 4.5:1 for text, 3:
 
 The font file was inspected before choosing it:
 
-- **No true small caps.** Its OpenType substitution features are `aalt ccmp frac ordn sinf subs sups`; there is no `smcp` or `c2sc`. `font-variant-caps: small-caps` would make the browser synthesise them by shrinking capitals, which come out thin and light. Eyebrows and button labels are therefore **capitals set at the x-height**: `text-transform: uppercase` at a size of step × 5/7, from Urbanist's x-height (0.5 em) over its cap height (0.7 em). Write the source text in sentence case and let CSS uppercase it, so screen readers read words, not letters.
+- **No true small caps.** Its OpenType substitution features are `aalt ccmp frac ordn sinf subs sups`; there is no `smcp` or `c2sc`. `font-variant-caps: small-caps` would make the browser synthesise them by shrinking capitals, which come out thin and light. Eyebrows, button labels and field labels are therefore **capitals set at the x-height**: `text-transform: uppercase` at a size of step × 5/7, from Urbanist's x-height (0.5 em) over its cap height (0.7 em). Write the source text in sentence case and let CSS uppercase it, so screen readers read words, not letters.
 - **No tabular figures**, and the digits have different widths (a `1` is 530 units, a `0` is 1191). `font-variant-numeric: tabular-nums` does nothing. A counter that changes sets each digit in a fixed 0.6 em cell, or its numbers jitter; the showcase's HUD panel shows both.
 - **Dosis** was considered as a fallback and has the same two gaps, plus rounded terminals that fight the square look.
 - Coverage is Latin, Latin-1 and most of Latin Extended-A. There is no Cyrillic or Greek: a localisation into those scripts would need another font.
 
 **Scale.** Sizes step by √φ (1.272) from 10 pt, so every second step is the golden ratio. Pure φ steps jump from 13.3 px straight to 21.6 px, leaving no size for reading text or subheads; the half steps fill that gap. Sizes are in rem, so the reader's own font-size setting still scales them.
 
-| Token            | px   | Use                    |
-| ---------------- | ---- | ---------------------- |
-| `--font-size-n1` | 10.5 | Fine print only        |
-| `--font-size-0`  | 13.3 | UI, labels, HUD (10pt) |
-| `--font-size-1`  | 17.0 | Reading text, inputs   |
-| `--font-size-2`  | 21.6 | Heading 4              |
-| `--font-size-3`  | 27.4 | Heading 3              |
-| `--font-size-4`  | 34.9 | Heading 2              |
-| `--font-size-5`  | 44.4 | Heading 1              |
-| `--font-size-6`  | 56.5 | Display                |
-| `--font-size-7`  | 71.8 | Display, large         |
-| `--font-size-8`  | 91.4 | Title screen           |
+| Token            | px   | Use                   |
+| ---------------- | ---- | --------------------- |
+| `--font-size-n1` | 10.5 | Fine print only       |
+| `--font-size-0`  | 13.3 | UI, hints, HUD (10pt) |
+| `--font-size-1`  | 17.0 | Reading text, inputs  |
+| `--font-size-2`  | 21.6 | Heading 4             |
+| `--font-size-3`  | 27.4 | Heading 3             |
+| `--font-size-4`  | 34.9 | Heading 2             |
+| `--font-size-5`  | 44.4 | Heading 1             |
+| `--font-size-6`  | 56.5 | Display               |
+| `--font-size-7`  | 71.8 | Display, large        |
+| `--font-size-8`  | 91.4 | Title screen          |
 
 Weights: light 300 for display, regular 400 for body, medium 500 for UI, semibold 600 for headings and capitals. Line heights: 1.1 for headings, 1.272 (√φ) for UI, 1.618 (φ) for reading text, at most 66 characters a line.
 
@@ -78,7 +78,7 @@ Breakpoints are 610, 987 and 1597 px. They are literals, because media queries c
 
 ## Shape
 
-**Rounded means interactive.** Anything the player can click, type into or toggle has 4 px corners (`--radius-control`). Everything else is square, including the panels, menus and dialogs that hold controls, meters and swatches. No glows or gradients: the look is flat.
+**Rounded means interactive.** Anything the player can click, type into or toggle has 4 px corners (`--radius-control`). Everything else is square, including the panels, menus and dialogs that hold controls, meters and swatches. No glows or gradients: the look is flat. The one exception is the age gate's backdrop, a soft gradient rising out of true black, because it stands in front of the site rather than in it.
 
 ## Stylesheet order and normalize.css
 
@@ -124,7 +124,7 @@ A focus style written as a bare `:focus-visible` (0,1,0) would lose to normalize
 
 Primary is a raspberry fill with black text, one per view. Secondary is a black area that warms to raspberry on hover. Ghost has no fill until touched. Danger is outlined until hovered, then filled.
 
-**Text field**: a label, a black well with a 3:1 edge, and a hint or error below. The `.field`, `.input` and `.hint` classes live in `controls.css`.
+**Text field**: a label in small capitals (muted, like a button label in size and tracking), a black well with a 3:1 edge, and a hint or error below. The `.field`, `.input` and `.hint` classes live in `controls.css`.
 
 **Age selector** (`../dom-client/src/app/ui/inputs/age-selector/age-selector.ts`) is a masked birthdate text field for Signal Forms. It types as DD/MM/YYYY, with the order always shown as the hint. Its value is a `Date` at midnight UTC, or `null` until the date is complete and real, so build the dates passed to `minDate` and `maxDate` at midnight UTC too. The age limit belongs to the form.
 

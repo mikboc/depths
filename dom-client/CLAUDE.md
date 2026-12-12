@@ -63,6 +63,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - A routed component is a page: the composite root for the purpose it serves. Declare every one in `src/app/pages/<name>/`, and nowhere else.
 - Every page lives under `/p/`. `src/app/app.routes.ts` only lazy-loads `src/app/pages/page.routes.ts` at `p`; register pages in `page.routes.ts`, each with `loadComponent`.
 - Keep the `**` route last in `app.routes.ts`. The router takes the first match, so listed earlier it sends every page to home.
+- Any page that shows or loads the game needs `canActivate: [consentGuard]` (`src/app/guards/consent.guard.ts`). It holds navigation, and the page's code, until the age gate is passed.
 - The top bar's links come from the `menu` signal in `src/app/app.ts`. A page that belongs there also needs a `{ reference: '/p/<name>', label }` entry.
 
 ## Design system
@@ -90,13 +91,13 @@ Dark only: flat, square, grey surfaces, true black and raspberry accents, one ty
 
 - Elevation 1 (panels) is a brighter fill and `--color-hairline`, no shadow. Elevations 2 (menus, tooltips) and 3 (dialogs, toasts) add `--shadow-2` and `--shadow-3`.
 - Rounded means interactive: `--radius-control` (4 px) on what the player clicks, types into or toggles. Everything else is square, including the panels, menus and dialogs that hold controls.
-- Flat: no gradients, glows or bevels.
+- Flat: no gradients, glows or bevels. The one exception is the age gate's backdrop, a soft gradient from `--color-void`.
 
 **Type**
 
 - All text is Urbanist, through `--font-family`. The only other font is the icon font, used only through `<app-icon>`.
 - Sizes come from the `--font-size-*` scale (rem). UI text is `--font-size-0`, reading text and inputs `--font-size-1`.
-- Eyebrows and button labels are capitals set at the x-height: `text-transform: uppercase` with `--font-size-caps-1` or `--font-size-caps-2`, semibold, with `--tracking-eyebrow` or `--tracking-caps`. Never `font-variant: small-caps`: Urbanist has no real small caps, and the browser's fake ones are thin. Write the text in sentence case.
+- Eyebrows, button labels and field labels are capitals set at the x-height: `text-transform: uppercase` with `--font-size-caps-1` or `--font-size-caps-2`, semibold, with `--tracking-eyebrow` or `--tracking-caps`. Never `font-variant: small-caps`: Urbanist has no real small caps, and the browser's fake ones are thin. Write the text in sentence case.
 - Urbanist has no tabular figures and its digits differ in width. A counter that changes sets each digit in a fixed-width cell, or its numbers jitter.
 
 **Stylesheets and controls**
