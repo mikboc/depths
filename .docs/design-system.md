@@ -107,7 +107,7 @@ A focus style written as a bare `:focus-visible` (0,1,0) would lose to normalize
 
 ## Components
 
-**Button** (`dom-client/src/app/ui/button.ts`) is an attribute directive on a native `<button>` or `<a>`. Angular-eslint requires component selectors to be elements (`eslint.config.mjs`), so styled native elements are directives, and their styles live in `controls.css`.
+**Button** (`../dom-client/src/app/ui/button/button.ts`) is an attribute directive on a native `<button>` or `<a>`. Angular-eslint requires component selectors to be elements (`eslint.config.mjs`), so styled native elements are directives, and their styles live in `controls.css`.
 
 ```html
 <button appButton="primary" type="button">Descend</button>
@@ -128,7 +128,7 @@ Built when a screen first needs them, from the showcase's CSS: text field (a bla
 
 ## Icons
 
-Icons are **Material Symbols Sharp**, from `@fontsource-variable/material-symbols-sharp`. It is an icon font, the one exception to the single-family rule; its sharp corners suit the square look. Use it through the `Icon` component (`dom-client/src/app/ui/icon.ts`), named as on [fonts.google.com/icons](https://fonts.google.com/icons):
+Icons are **Material Symbols Sharp**, from `@fontsource-variable/material-symbols-sharp`. It is an icon font, the one exception to the single-family rule; its sharp corners suit the square look. Use it through the `Icon` component (`../dom-client/src/app/ui/icon/icon.ts`), named as on [fonts.google.com/icons](https://fonts.google.com/icons):
 
 ```html
 <app-icon name="close" /> <app-icon name="skull" size="lg" />
