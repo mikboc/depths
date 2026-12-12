@@ -26,6 +26,15 @@ export default defineConfig(
         'error',
         { type: 'attribute', prefix: 'app', style: 'camelCase' },
       ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          // Declarations only: one report per member, not one per use.
+          selector:
+            ':matches(PropertyDefinition, AccessorProperty, MethodDefinition) > PrivateIdentifier.key',
+          message: "Use TypeScript's `private` instead of a `#` private name.",
+        },
+      ],
     },
   },
   {
