@@ -16,7 +16,7 @@ This document holds the reasoning. The rules agents follow are the short list in
 | Showcase (living sample) | `.docs/design-system/index.html`                                                    |
 | Token check              | `tools/check-css-tokens.mjs`, run by `npm run check:tokens` and the pre-commit hook |
 
-**The showcase** loads the client's real stylesheets, so it shows the system as the app renders it. Run `npm ci` first (it links `node_modules/normalize.css` and the icon font), then open `.docs/design-system/index.html` in Chrome straight from disk. That was tested; other browsers may refuse to load fonts from `file:` URLs, in which case serve the repo root over HTTP. The app declares Urbanist in `src/styles/fonts.css`, from `/fonts/`, which only its own server resolves. The showcase skips that file and declares its own `@font-face` for the same files. Both can't be loaded at once: a second `@font-face` with the same descriptors doesn't replace the first, so Chrome would still try the unreachable one. Components the client hasn't built yet (fields, tabs, overlays, HUD) are specified in the showcase's own CSS, which is the starting point when one is built.
+**The showcase** loads the client's real stylesheets, so it shows the system as the app renders it. Run `npm ci` first (it links `node_modules/normalize.css` and the icon font), then open `.docs/design-system/index.html` in Chrome straight from disk. That was tested; other browsers may refuse to load fonts from `file:` URLs, in which case serve the repo root over HTTP. The app declares Urbanist in `src/styles/fonts.css`, from `/fonts/`, which only its own server resolves. The showcase skips that file and declares its own `@font-face` for the same files. Both can't be loaded at once: a second `@font-face` with the same descriptors doesn't replace the first, so Chrome would still try the unreachable one. Components the client hasn't built yet (checkboxes, tabs, overlays, HUD) are specified in the showcase's own CSS, which is the starting point when one is built.
 
 ## Tokens and the token check
 
@@ -124,7 +124,15 @@ A focus style written as a bare `:focus-visible` (0,1,0) would lose to normalize
 
 Primary is a raspberry fill with black text, one per view. Secondary is a black area that warms to raspberry on hover. Ghost has no fill until touched. Danger is outlined until hovered, then filled.
 
-Built when a screen first needs them, from the showcase's CSS: text field (a black well with a 3:1 edge), checkbox, tabs, menu and tooltip (elevation 2), dialog and toast (elevation 3), inline status notices, HUD meters, and the digit-cell counter.
+**Text field**: a label, a black well with a 3:1 edge, and a hint or error below. The `.field`, `.input` and `.hint` classes live in `controls.css`.
+
+**Age selector** (`../dom-client/src/app/ui/inputs/age-selector/age-selector.ts`) is a masked birthdate text field for Signal Forms. It types as DD/MM/YYYY, with the order always shown as the hint. Its value is a `Date` at midnight UTC, or `null` until the date is complete and real, so build the dates passed to `minDate` and `maxDate` at midnight UTC too. The age limit belongs to the form.
+
+```html
+<app-age-selector label="Date of birth" [formField]="form.birthdate" />
+```
+
+Built when a screen first needs them, from the showcase's CSS: checkbox, tabs, menu and tooltip (elevation 2), dialog and toast (elevation 3), inline status notices, HUD meters, and the digit-cell counter.
 
 ## Icons
 

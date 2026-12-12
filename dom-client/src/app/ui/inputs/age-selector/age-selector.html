@@ -1,0 +1,25 @@
+<div class="field">
+  <label [attr.for]="id">{{ label() }}</label>
+  <input
+    #control
+    class="input"
+    type="text"
+    inputmode="numeric"
+    autocomplete="bday"
+    [id]="id"
+    [value]="text()"
+    [disabled]="disabled()"
+    [readOnly]="readonly()"
+    [attr.aria-required]="required() || null"
+    [attr.aria-invalid]="error() ? true : null"
+    [attr.aria-describedby]="error() ? id + '-error ' + id + '-hint' : id + '-hint'"
+    (input)="mask($event)"
+    (blur)="touch.emit()"
+  />
+  <span class="hint" [id]="id + '-hint'">{{ format }}</span>
+  @if (error(); as message) {
+    <span class="hint error" role="alert" [id]="id + '-error'">
+      <app-icon name="error" size="sm" />{{ message }}
+    </span>
+  }
+</div>

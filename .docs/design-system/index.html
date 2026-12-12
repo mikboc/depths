@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="../../dom-client/src/styles.css" />
     <link rel="stylesheet" href="../../dom-client/src/styles/controls.css" />
     <style>
-      /* Showcase layout, plus specs for components not built yet (fields, tabs, overlays, HUD).
+      /* Showcase layout, plus specs for components not built yet (checkboxes, tabs, overlays, HUD).
    Base styles, buttons and icons come from the client's stylesheets above. */
 
       /* The app declares Urbanist in styles/fonts.css, from /fonts/, which only its own server
@@ -486,50 +486,7 @@
         width: max-content;
       }
 
-      /* Inputs */
-      .field {
-        display: grid;
-        gap: var(--space-5);
-      }
-      .field label {
-        font-size: var(--font-size-0);
-        font-weight: var(--font-weight-medium);
-        line-height: var(--leading-ui);
-        color: var(--color-text-muted);
-      }
-      .input {
-        width: 100%;
-        height: var(--control-height);
-        padding: 0 var(--space-8);
-        background: var(--color-void);
-        color: var(--color-text-strong);
-        border: var(--line-width) solid var(--color-line-control);
-        border-radius: var(--radius-control);
-        font-family: var(--font-family);
-        font-size: var(--font-size-1);
-        transition: border-color var(--duration-instant) var(--ease-standard);
-      }
-      .input::placeholder {
-        color: var(--color-text-faint);
-      }
-      .input:hover {
-        border-color: var(--color-text-muted);
-      }
-      .input:focus-visible {
-        outline: var(--focus-width) solid var(--color-focus);
-        outline-offset: var(--focus-offset);
-      }
-      .input[aria-invalid='true'] {
-        border-color: var(--color-danger);
-      }
-      .hint {
-        font-size: var(--font-size-0);
-        line-height: var(--leading-ui);
-        color: var(--color-text-muted);
-      }
-      .hint.error {
-        color: var(--color-danger);
-      }
+      /* Inputs. Text fields are built: their styles come from controls.css. */
       .check {
         display: inline-flex;
         align-items: center;
@@ -1060,7 +1017,8 @@
                 aria-invalid="true"
                 aria-describedby="f-seed-hint"
               /><span class="hint error" id="f-seed-hint"
-                >A seed is 1 to 16 hexadecimal digits.</span
+                ><span class="icon icon-sm" aria-hidden="true">error</span>A seed is 1 to 16
+                hexadecimal digits.</span
               >
             </div>
             <label class="check"><input id="f-subs" type="checkbox" /> Show subtitles</label>
