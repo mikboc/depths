@@ -19,7 +19,8 @@ interface MenuItem {
 export class App {
   protected readonly consent = inject(AppState).consent;
   protected readonly menu = signal<MenuItem[]>([
-    { reference: '/p/home', label: 'News and Updates' },
+    { reference: '/p/home', label: 'News' },
+    { reference: '/p/changelog', label: 'Changelog' },
     { reference: '/p/dom', label: 'Play DOM' },
   ]);
 }

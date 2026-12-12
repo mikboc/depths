@@ -136,7 +136,7 @@ Primary is a raspberry fill with black text, one per view. Secondary is a black 
 
 **Panel** (`.panel` in `styles.css`) is elevation 1: a brighter fill and a hairline, square, 21 px of padding. Cards are panels. **Eyebrow** (`.eyebrow`, same file) is the small raspberry line above a title.
 
-**Timeline** (`../dom-client/src/app/pages/home/home.css`) lists dated cards, newest first: a 2 px line down the left and a square marker level with each card's date. The newest marker is raspberry, the rest grey. Cards are as wide as the reading width plus their padding.
+**Timeline** (`<app-timeline>`, `../dom-client/src/app/ui/timeline/timeline.ts`) lists dated cards, newest first: a 2 px line down the left and a square marker level with each card's date. The newest marker is raspberry, the rest grey. Cards are as wide as the reading width plus their padding.
 
 Built when a screen first needs them, from the showcase's CSS: checkbox, tabs, menu and tooltip (elevation 2), dialog and toast (elevation 3), inline status notices, HUD meters, and the digit-cell counter.
 

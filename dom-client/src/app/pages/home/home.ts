@@ -1,17 +1,17 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '../../ui/button/button';
-import { NewsEntry, NewsItem } from './news-item/news-item';
+import { Timeline, TimelineEntry } from '../../ui/timeline/timeline';
 
 @Component({
-  imports: [Button, NewsItem, RouterLink],
+  imports: [Button, RouterLink, Timeline],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',
 })
 export class Home {
-  /** Newest first. */
-  protected readonly news = signal<NewsEntry[]>([
+  /** Newest first. This page loads before consent: keep every entry SFW. */
+  protected readonly news = signal<TimelineEntry[]>([
     {
       date: '2026-12-12',
       title: 'Lorem ipsum dolor sit amet',

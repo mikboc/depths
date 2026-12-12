@@ -7,6 +7,11 @@ export const PageConfiguration: Routes = [
     loadComponent: () => import('./home/home').then((r) => r.Home),
   },
   {
+    path: 'changelog',
+    canActivate: [consentGuard],
+    loadComponent: () => import('./changelog/changelog').then((r) => r.Changelog),
+  },
+  {
     path: 'dom',
     canActivate: [consentGuard],
     loadComponent: () => import('./dom/dom').then((r) => r.Dom),

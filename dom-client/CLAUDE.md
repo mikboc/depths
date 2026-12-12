@@ -69,7 +69,8 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - A routed component is a page: the composite root for the purpose it serves. Declare every one in `src/app/pages/<name>/`, and nowhere else.
 - Every page lives under `/p/`. `src/app/app.routes.ts` only lazy-loads `src/app/pages/page.routes.ts` at `p`; register pages in `page.routes.ts`, each with `loadComponent`.
 - Keep the `**` route last in `app.routes.ts`. The router takes the first match, so listed earlier it sends every page to home.
-- Any page that shows or loads the game needs `canActivate: [consentGuard]` (`src/app/guards/consent.guard.ts`). It holds navigation, and the page's code, until the age gate is passed.
+- The home page loads before consent, behind the gate, so everything on it stays SFW. Mature text goes on a guarded page, such as the changelog.
+- Any page that shows mature text, or shows or loads the game, needs `canActivate: [consentGuard]` (`src/app/guards/consent.guard.ts`). It holds navigation, and the page's code, until the age gate is passed.
 - The top bar's links come from the `menu` signal in `src/app/app.ts`. A page that belongs there also needs a `{ reference: '/p/<name>', label }` entry.
 
 ## Design system

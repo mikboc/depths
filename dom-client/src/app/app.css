@@ -73,6 +73,13 @@ ul {
   background: var(--color-raspberry-500);
 }
 
+/* Three links fit a 320px screen. */
+@media (max-width: 610px) {
+  .menu-link {
+    padding-inline: var(--space-8);
+  }
+}
+
 /* Pages scroll here, under the fixed bar. */
 main {
   overflow: auto;

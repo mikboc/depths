@@ -1,0 +1,14 @@
+.changelog {
+  padding-block: var(--space-55);
+}
+
+.changelog .content-band {
+  display: grid;
+  gap: var(--space-34);
+}
+
+@media (max-width: 610px) {
+  .changelog {
+    padding-block: var(--space-34);
+  }
+}

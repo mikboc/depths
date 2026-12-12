@@ -1,0 +1,20 @@
+<!-- Safari drops the list role from lists without markers, so it's set explicitly. -->
+<ol role="list">
+  @for (entry of entries(); track entry) {
+    <li>
+      <article class="panel">
+        <time class="eyebrow" [attr.datetime]="entry.date">{{
+          entry.date | date: 'd MMMM y'
+        }}</time>
+        @if (headingLevel() === 2) {
+          <h2>{{ entry.title }}</h2>
+        } @else {
+          <h3>{{ entry.title }}</h3>
+        }
+        @for (paragraph of entry.body; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+      </article>
+    </li>
+  }
+</ol>

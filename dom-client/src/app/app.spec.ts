@@ -37,7 +37,8 @@ describe('App', () => {
     ]);
 
     expect(links).toEqual([
-      ['/p/home', 'News and Updates'],
+      ['/p/home', 'News'],
+      ['/p/changelog', 'Changelog'],
       ['/p/dom', 'Play DOM'],
     ]);
   });
@@ -60,6 +61,17 @@ describe('App', () => {
 
     const current = [...element.querySelectorAll('nav [aria-current="page"]')];
     expect(current.map((a) => a.getAttribute('href'))).toEqual(['/p/dom']);
+  });
+
+  it('should show the changelog only after consent', async () => {
+    const navigation = visit('/p/changelog');
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(element.querySelector('app-changelog')).toBeNull();
+
+    consent();
+    TestBed.tick();
+    expect(await navigation).toBe('/p/changelog');
+    expect(element.querySelector('main app-changelog')).toBeTruthy();
   });
 
   it.each(['/', '/p', '/unknown', '/p/unknown'])('should send %s to the home page', async (url) => {

@@ -24,7 +24,7 @@ describe('Home', () => {
   it('should list the news under its own heading', () => {
     const section = (fixture.nativeElement as HTMLElement).querySelector('.home--news');
     expect(section?.querySelector('h2')?.textContent).toBe('News');
-    expect(section?.querySelectorAll('li app-news-item')).toHaveLength(1);
+    expect(section?.querySelectorAll('app-timeline li')).toHaveLength(1);
   });
 
   it('should link the hero button to the game', () => {
